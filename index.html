@@ -90,7 +90,7 @@ h1{font-size:16.5px;margin:0;font-weight:800;white-space:nowrap;overflow:hidden;
 .bar{height:7px;border-radius:9px;background:var(--tile);overflow:hidden}
 .bar div{height:100%;background:var(--pu);border-radius:9px}
 .bar.g div{background:var(--ok)}
-.fab{position:fixed;right:18px;bottom:calc(90px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--pu);color:#fff;font-size:32px;font-weight:700;box-shadow:0 8px 18px rgba(126,95,192,.45);z-index:25;line-height:1}
+.fab{position:fixed;right:max(18px,calc(50% - 342px));bottom:calc(90px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--pu);color:#fff;font-size:32px;font-weight:700;box-shadow:0 8px 18px rgba(126,95,192,.45);z-index:25;line-height:1}
 .fab:active{transform:scale(.9)}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;box-shadow:0 -3px 14px rgba(0,0,0,.06);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;font-weight:800;color:var(--muted);padding:5px 0;border-radius:14px;position:relative}
@@ -202,6 +202,52 @@ nav button.on{color:var(--pu2)}nav button.on .ni{filter:none;opacity:1;transform
 .dstats b{display:block;font-size:17px;font-weight:900}
 .dstats span{font-size:11.5px;color:var(--muted);font-weight:800}
 .row-btns{display:flex;gap:8px;margin-top:14px}.row-btns .btn{flex:1}
+.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:600px){.lgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.lgrid{grid-template-columns:repeat(4,1fr)}}
+.lcard{background:#fff;border-radius:18px;padding:12px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:132px}
+.lcard:active{transform:scale(.97)}
+.lcard .tile{width:46px;height:46px;flex-basis:46px;border-radius:14px;padding:6px;margin-bottom:4px}
+.lcard b{font-size:14.5px;font-weight:900;line-height:1.2;overflow-wrap:anywhere}
+.lcard small{color:var(--muted);font-weight:700;font-size:12px}
+.lcard.dashed{border:2px dashed #d9cff0;box-shadow:none;background:#faf8fe}
+.lcard.add{border:2px dashed var(--pu);box-shadow:none;background:transparent;align-items:center;justify-content:center;color:var(--pu2)}
+.lcard.add .tile{background:var(--pul);display:grid;place-items:center;font-size:24px;color:var(--pu2);font-weight:900}
+.tag.ok{background:#e3f6ee;color:#2f9e72}
+.tag.loc{cursor:pointer}
+.locb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.backbtn{font-weight:800;color:var(--pu2);font-size:14px;padding:6px 2px;min-height:36px}
+.lhead{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px;box-shadow:var(--sh);margin:4px 0 12px}
+.lhead .tile{width:56px;height:56px;flex-basis:56px;border-radius:17px;padding:7px}
+.lhead h2{margin:0;font-size:18px;font-weight:900;overflow-wrap:anywhere}
+.lhead small{color:var(--muted);font-weight:700;font-size:12.5px}
+nav{justify-content:center}
+nav button{max-width:150px;min-width:0}
+nav button>span:last-of-type{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:380px){nav button{font-size:10.5px}nav .ni{width:26px;height:26px}}
+.famwrap{max-width:720px;margin:0 auto;padding:8px 14px 0}
+.famstrip{width:100%;min-height:36px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);color:#fff;border-radius:12px;padding:6px 10px;font-size:12.5px;font-weight:800;text-align:left}
+.famstrip:active{background:rgba(255,255,255,.28)}
+.famstrip .fs-mem{flex:0 0 auto;display:flex;align-items:center;gap:5px;background:#fff;color:var(--pu2);border-radius:999px;padding:3px 9px}
+.famstrip .fs-upd{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;opacity:.95}
+.famstrip .fs-go{flex:0 0 auto;opacity:.8;font-size:15px}
+.dot{width:8px;height:8px;border-radius:50%;background:#4fd18b;display:inline-block;flex:0 0 8px;box-shadow:0 0 0 2px rgba(79,209,139,.25)}
+.dot.off{background:#c9c2d6;box-shadow:none}
+.dot.err{background:#f27a8a}
+.fhero{text-align:center;background:#fff;border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.fhero .big{font-size:34px;font-weight:900;color:var(--pu2);line-height:1}
+.fhero .lbl{font-size:12.5px;color:var(--muted);font-weight:800;margin-top:4px}
+.fhero .code{display:inline-block;margin-top:10px;font-weight:900;letter-spacing:3px;background:var(--pul);color:var(--pu2);padding:5px 12px;border-radius:10px}
+.mem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1edf8}
+.mem:last-child{border-bottom:none}
+.mem .av{width:38px;height:38px;flex-basis:38px;font-size:16px;background:var(--pu)}
+.mem .mi{flex:1;min-width:0}
+.mem .mi b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mem .mi small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:700}
+.upd{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.upd .tile{width:42px;height:42px;flex-basis:42px;border-radius:13px;padding:5px}
+.upd b{display:block;font-size:15px}
+.upd small{font-size:12px;color:var(--muted);font-weight:700}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;font-size:13.5px;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .float{position:fixed;pointer-events:none;font-size:20px;z-index:70;animation:flt .9s ease forwards}
@@ -220,6 +266,7 @@ nav button.on{color:var(--pu2)}nav button.on .ni{filter:none;opacity:1;transform
     </div>
   </div>
   <div class="owners" id="ownerBar"></div>
+  <div class="famwrap"><button class="famstrip" id="famStrip" type="button"></button></div>
 </header>
 
 <main class="wrap">
@@ -240,6 +287,8 @@ nav button.on{color:var(--pu2)}nav button.on .ni{filter:none;opacity:1;transform
     <div id="stockList"></div>
     <p class="hint" data-i18n="tipStock"></p>
   </section>
+
+  <section class="page" id="page-locs"><div id="locView"></div></section>
 
   <section class="page" id="page-usage">
     <div class="seg" id="periodSeg"><button type="button" data-p="7"></button><button type="button" data-p="30"></button><button type="button" data-p="90"></button></div>
@@ -279,6 +328,7 @@ nav button.on{color:var(--pu2)}nav button.on .ni{filter:none;opacity:1;transform
 <nav id="nav">
   <button class="on" data-page="home" type="button"><span class="ni" data-ic="house"></span><span data-i18n="home"></span></button>
   <button data-page="stock" type="button"><span class="ni" data-ic="box"></span><span data-i18n="stock"></span></button>
+  <button data-page="locs" type="button"><span class="ni" data-ic="shelf"></span><span data-i18n="locNav"></span></button>
   <button data-page="usage" type="button"><span class="ni" data-ic="chart"></span><span data-i18n="usage"></span></button>
   <button data-page="grocery" type="button"><span class="ni" data-ic="cart"></span><span data-i18n="grocery"></span><span class="badge" id="navBadge" style="display:none"></span></button>
 </nav>
@@ -293,6 +343,8 @@ nav button.on{color:var(--pu2)}nav button.on .ni{filter:none;opacity:1;transform
     <div class="sel" id="fCats"></div>
     <div class="gl" data-i18n="owner"></div>
     <div class="sel" id="fOwners"></div>
+      <div class="gl" data-i18n="storedAt"></div>
+      <div class="sel" id="fLocs"></div>
     <div class="gl" data-i18n="amounts"></div>
     <div class="grid3">
       <div><label for="fQty" data-i18n="inStock"></label><input class="in" id="fQty" type="number" min="0" step="any" inputmode="decimal"></div>
@@ -386,6 +438,20 @@ nav button.on{color:var(--pu2)}nav button.on .ni{filter:none;opacity:1;transform
   </div>
 </div></div>
 
+<div class="overlay top" id="locModal"><div class="sheet" role="dialog" aria-modal="true">
+  <div class="shh"><button type="button" data-close="locModal" aria-label="Back">‹</button><h3 id="lTitle"></h3><button type="button" id="lSave" aria-label="Save">✓</button></div>
+  <div class="shb">
+    <div class="gl" data-i18n="locName"></div>
+    <input class="in" id="lName" maxlength="30" data-i18n-ph="locPh">
+    <div class="gl" data-i18n="icon"></div>
+    <div class="picker" id="lIcons"></div>
+    <div class="row-btns"><button class="btn danger" type="button" id="lDelete" data-i18n="del"></button><button class="btn" type="button" id="lSave2" data-i18n="save"></button></div>
+  </div>
+</div></div>
+<div class="overlay" id="famModal"><div class="sheet" role="dialog" aria-modal="true">
+  <div class="shh"><button type="button" data-close="famModal" aria-label="Back">‹</button><h3 data-i18n="famGroup"></h3><button type="button" data-close="famModal" aria-label="Done">✓</button></div>
+  <div class="shb" id="famBody"></div>
+</div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -442,6 +508,11 @@ box:`<path d="M6 16l18-8 18 8v20l-18 8-18-8z" fill="#f2c98b"/><path d="M6 16l18 
 medkit:`<path d="M18 12V8h12v4"/><rect x="6" y="12" width="36" height="28" rx="5" fill="${R}"/><path d="M24 19v14M17 26h14" stroke="${W}" stroke-width="4"/>`,
 pill:`<g transform="rotate(-40 24 24)"><path d="M24 15h8a9 9 0 0 1 0 18h-8z" fill="${W}"/><path d="M24 15h-8a9 9 0 0 0 0 18h8z" fill="${PK}"/></g>`,
 heart:`<path d="M24 41S7 31 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 13-17 23-17 23z" fill="${R}"/>${face(24,24,.9)}`,
+cabinet:`<rect x="7" y="9" width="34" height="31" rx="3" fill="#f2c98b"/><rect x="5" y="5" width="38" height="5" rx="2" fill="${C}"/><path d="M24 10v30"/><circle cx="21" cy="25" r="1.5" fill="${SK}" stroke="none"/><circle cx="27" cy="25" r="1.5" fill="${SK}" stroke="none"/><path d="M11 40v3M37 40v3"/>`,
+fridge:`<rect x="11" y="4" width="26" height="40" rx="5" fill="${B}"/><path d="M11 18h26"/><path d="M16 9v5M16 23v8" stroke-width="3"/>${face(26,30,.8)}`,
+shelf:`<path d="M8 5v39M40 5v39"/><rect x="12" y="9" width="6" height="7" rx="1" fill="${R}"/><rect x="20" y="11" width="5" height="5" rx="1" fill="${Y}"/><rect x="13" y="21" width="9" height="7" rx="1" fill="${G}"/><rect x="27" y="22" width="9" height="6" rx="1" fill="${P}"/><rect x="28" y="33" width="7" height="7" rx="1" fill="${PK}"/><rect x="13" y="34" width="5" height="6" rx="1" fill="${B}"/><path d="M8 16h32M8 28h32M8 40h32" stroke-width="2.6"/>`,
+drawer:`<rect x="7" y="8" width="34" height="34" rx="4" fill="${LP}"/><path d="M7 19.5h34M7 31h34"/><path d="M20 14h8M20 25h8M20 36h8" stroke-width="3"/>`,
+pin:`<path d="M24 43s-13-12-13-22a13 13 0 0 1 26 0c0 10-13 22-13 22z" fill="${R}"/><circle cx="24" cy="20" r="5" fill="${W}"/>`,
 cart:`<path d="M4 8h6l5 22h22l4-16H13"/><path d="M13 14h28l-4 16H15z" fill="${Y}"/><circle cx="18" cy="38" r="3" fill="${W}"/><circle cx="33" cy="38" r="3" fill="${W}"/>`,
 chart:`<rect x="8" y="24" width="8" height="16" rx="2" fill="${PK}"/><rect x="20" y="14" width="8" height="26" rx="2" fill="${P}"/><rect x="32" y="8" width="8" height="32" rx="2" fill="${B}"/><path d="M5 42h38"/>`,
 gear:`<path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4" stroke-width="4"/><circle cx="24" cy="24" r="11" fill="${LP}"/><circle cx="24" cy="24" r="4" fill="${W}"/>`,
@@ -451,6 +522,7 @@ bear:`<circle cx="11" cy="14" r="6" fill="#d9a77c"/><circle cx="37" cy="14" r="6
 chick:`<path d="M22 11c-1-4 2-6 3-3M25 11c1-4 4-3 3 0"/><circle cx="24" cy="27" r="16" fill="${Y}"/>${face(24,25)}<path d="M20.5 29l3.5 4 3.5-4z" fill="${O}"/>`
 };
 const ICON_GROUPS=[["laundry",["detergent","softener","spray","powder","washer","basket"]],["kitchen",["pot","ketchup","soy","oil","ginger","garlic","onion","chili","rice","sack","salt","sugar","spice","egg","milk","bread","noodles","can","tomato","veg","fish","coffee"]],["bath",["tub","shampoo","facewash","toothbrush","toothpaste","soap","tp","tissue","razor","towel","lotion","cream"]],["other",["house","trash","bulb","battery","broom","sponge","box","medkit","pill","heart"]]];
+const LOC_ICONS=["cabinet","shelf","drawer","fridge","pin","house","tub","washer","basket","box","pot","towel"];
 function icon(k,cls){return `<svg viewBox="0 0 48 48" class="${cls||"ic"}" aria-hidden="true"><g fill="none" stroke="${SK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||ICONS.box}</g></svg>`}
 
 const T={
@@ -478,7 +550,7 @@ backupSaved:"⬇️ Backup saved",restored:"✅ Data restored!",invalid:"⚠️ 
 inList:"Already in your list 👍",addedN:"🛒 Added {n} item(s) to the grocery list",updatedQty:"➕ Updated {x} quantity",typeItem:"Type an item first 📝",undone:"Undone ↩️",
 ownerDel:"Delete owner \"{x}\"? Their items will move to Shared.",catDel:"Delete category \"{x}\"? Its items will move to Household.",
 cat_laundry:"Laundry",cat_kitchen:"Kitchen",cat_bath:"Bathroom & Care",cat_other:"Household",history30:"Recent records",noHistory:"No records in this period",
-dayTap:"{d}: used {n} time(s)",tapBar:"Tap a bar for details",builtIn:"built-in",amount:"Amount",moreN:"See {n} more ›",famShare:"Family sharing 👨‍👩‍👧",dbUrl:"Firebase database URL (one-time setup)",createFam:"✨ Create family",joinCode:"Or join with a family code",join:"Join",dbHelp:"Only ONE person needs to create the family. Others just open the invite link.",invite:"📤 Send invite link",syncNow:"🔄 Sync now",leave:"Leave",syncHint:"Changes sync automatically every few seconds while the app is open.",sOff:"Not shared — data is only on this phone.",sOn:"☁️ Shared · last sync {x}",sErr:"⚠️ Can't reach the cloud. Will retry.",needDb:"Paste the database URL first",famCreated:"🎉 Family created! Send the invite link to your husband.",joined:"🎉 Joined the family!",noFam:"Family code not found",leaveQ:"Stop sharing on this phone? (Data stays here.)",inviteMsg:"Join my Home Stock Buddy 🏡 — tap this link:",by:"by {x}"},
+dayTap:"{d}: used {n} time(s)",tapBar:"Tap a bar for details",builtIn:"built-in",amount:"Amount",moreN:"See {n} more ›",famShare:"Family sharing 👨‍👩‍👧",dbUrl:"Firebase database URL (one-time setup)",createFam:"✨ Create family",joinCode:"Or join with a family code",join:"Join",dbHelp:"Only ONE person needs to create the family. Others just open the invite link.",invite:"📤 Send invite link",syncNow:"🔄 Sync now",leave:"Leave",syncHint:"Changes sync automatically every few seconds while the app is open.",sOff:"Not shared — data is only on this phone.",sOn:"☁️ Shared · last sync {x}",sErr:"⚠️ Can't reach the cloud. Will retry.",needDb:"Paste the database URL first",famCreated:"🎉 Family created! Send the invite link to your husband.",joined:"🎉 Joined the family!",noFam:"Family code not found",leaveQ:"Stop sharing on this phone? (Data stays here.)",inviteMsg:"Join my Home Stock Buddy 🏡 — tap this link:",by:"by {x}",famGroup:"Family group",membersN:"{n} member(s)",onlineN:"{n} online now",members:"Members",onlineNow:"Online now",lastSeen:"Last seen {x}",thisPhone:"this phone",unnamed:"Unnamed",noMembers:"No members yet",lastUpdated:"Last updated",updAt:"Updated {d}",neverUpd:"No changes yet",justNow:"just now",minAgo:"{n} min ago",hrAgo:"{n} hr ago",namePh:"e.g. Afifah",nameWhy:"Your name is shown to family members and in the history.",memHint:"Members are counted per phone. Anyone who has opened the invite link is listed here.",synced:"Synced",locNav:"Location",locTitle:"Stock locations",storedAt:"Stored at (location)",noLoc:"Not assigned",addLoc:"+ Add location",newLoc:"New location",editLoc:"Edit location",locName:"Location name",locPh:"e.g. Kitchen cabinet, Rack 2, Fridge",locHint:"Tap a location to see the items stored there.",noLocs:"No locations yet. Add one, e.g. Kitchen cabinet or Bathroom rack.",locEmpty:"No items here yet. Edit an item and choose this location, or tap below.",locDel:"Delete location \"{x}\"? Its items will become Not assigned.",allLocs:"All locations",addHere:"+ Add item to this location",allOk:"All OK"},
 ms:{greetM:"Selamat pagi",greetA:"Selamat petang",greetE:"Selamat malam",needRestock:"{n} barang perlu ditambah stok",allGood:"Semua stok mencukupi ✨",
 all:"Semua",shared:"Bersama",tracked:"Barang dipantau",low:"Hampir habis",out:"Habis stok",toBuy:"Perlu dibeli",attention:"Perlu perhatian",addAll:"+ Masukkan semua ke senarai",
 categories:"Kategori",topUsed:"Paling banyak diguna (30 hari)",seeAll:"Lihat penggunaan ›",noUsage:"Belum ada rekod penggunaan. Tekan − pada barang bila anda gunakannya.",yay:"Yeay! Semua stok mencukupi.",
@@ -503,7 +575,7 @@ backupSaved:"⬇️ Sandaran disimpan",restored:"✅ Data dipulihkan!",invalid:"
 inList:"Sudah ada dalam senarai 👍",addedN:"🛒 {n} barang dimasukkan ke senarai belian",updatedQty:"➕ Kuantiti {x} dikemas kini",typeItem:"Taip nama barang dahulu 📝",undone:"Dibatalkan ↩️",
 ownerDel:"Padam pemilik \"{x}\"? Barangnya akan dipindahkan ke Bersama.",catDel:"Padam kategori \"{x}\"? Barangnya akan dipindahkan ke Barangan Rumah.",
 cat_laundry:"Dobi",cat_kitchen:"Dapur",cat_bath:"Bilik Mandi & Diri",cat_other:"Barangan Rumah",history30:"Rekod terkini",noHistory:"Tiada rekod dalam tempoh ini",
-dayTap:"{d}: diguna {n} kali",tapBar:"Tekan bar untuk butiran",builtIn:"asal",amount:"Jumlah",moreN:"Lihat {n} lagi ›",famShare:"Kongsi keluarga 👨‍👩‍👧",dbUrl:"URL pangkalan data Firebase (sekali sahaja)",createFam:"✨ Cipta keluarga",joinCode:"Atau sertai dengan kod keluarga",join:"Sertai",dbHelp:"Hanya SEORANG perlu cipta keluarga. Yang lain cuma buka pautan jemputan.",invite:"📤 Hantar pautan jemputan",syncNow:"🔄 Segerak sekarang",leave:"Keluar",syncHint:"Perubahan disegerakkan secara automatik setiap beberapa saat semasa aplikasi dibuka.",sOff:"Belum dikongsi — data hanya dalam telefon ini.",sOn:"☁️ Dikongsi · segerak terakhir {x}",sErr:"⚠️ Tidak dapat capai awan. Akan cuba lagi.",needDb:"Tampal URL pangkalan data dahulu",famCreated:"🎉 Keluarga dicipta! Hantar pautan jemputan kepada suami.",joined:"🎉 Berjaya sertai keluarga!",noFam:"Kod keluarga tidak dijumpai",leaveQ:"Berhenti berkongsi di telefon ini? (Data kekal di sini.)",inviteMsg:"Jom guna Home Stock Buddy 🏡 bersama — tekan pautan ini:",by:"oleh {x}"}
+dayTap:"{d}: diguna {n} kali",tapBar:"Tekan bar untuk butiran",builtIn:"asal",amount:"Jumlah",moreN:"Lihat {n} lagi ›",famShare:"Kongsi keluarga 👨‍👩‍👧",dbUrl:"URL pangkalan data Firebase (sekali sahaja)",createFam:"✨ Cipta keluarga",joinCode:"Atau sertai dengan kod keluarga",join:"Sertai",dbHelp:"Hanya SEORANG perlu cipta keluarga. Yang lain cuma buka pautan jemputan.",invite:"📤 Hantar pautan jemputan",syncNow:"🔄 Segerak sekarang",leave:"Keluar",syncHint:"Perubahan disegerakkan secara automatik setiap beberapa saat semasa aplikasi dibuka.",sOff:"Belum dikongsi — data hanya dalam telefon ini.",sOn:"☁️ Dikongsi · segerak terakhir {x}",sErr:"⚠️ Tidak dapat capai awan. Akan cuba lagi.",needDb:"Tampal URL pangkalan data dahulu",famCreated:"🎉 Keluarga dicipta! Hantar pautan jemputan kepada suami.",joined:"🎉 Berjaya sertai keluarga!",noFam:"Kod keluarga tidak dijumpai",leaveQ:"Berhenti berkongsi di telefon ini? (Data kekal di sini.)",inviteMsg:"Jom guna Home Stock Buddy 🏡 bersama — tekan pautan ini:",by:"oleh {x}",famGroup:"Kumpulan keluarga",membersN:"{n} ahli",onlineN:"{n} dalam talian",members:"Ahli",onlineNow:"Dalam talian",lastSeen:"Terakhir dilihat {x}",thisPhone:"telefon ini",unnamed:"Tiada nama",noMembers:"Belum ada ahli",lastUpdated:"Kemas kini terakhir",updAt:"Dikemas kini {d}",neverUpd:"Belum ada perubahan",justNow:"baru sahaja",minAgo:"{n} minit lalu",hrAgo:"{n} jam lalu",namePh:"cth. Afifah",nameWhy:"Nama anda dipaparkan kepada ahli keluarga dan dalam sejarah.",memHint:"Ahli dikira mengikut telefon. Sesiapa yang telah membuka pautan jemputan disenaraikan di sini.",synced:"Disegerakkan",locNav:"Lokasi",locTitle:"Lokasi stok",storedAt:"Disimpan di (lokasi)",noLoc:"Belum ditetapkan",addLoc:"+ Tambah lokasi",newLoc:"Lokasi baharu",editLoc:"Sunting lokasi",locName:"Nama lokasi",locPh:"cth. Kabinet dapur, Rak 2, Peti sejuk",locHint:"Tekan lokasi untuk melihat barang yang disimpan di situ.",noLocs:"Belum ada lokasi. Tambah satu, cth. Kabinet dapur atau Rak bilik air.",locEmpty:"Belum ada barang di sini. Sunting barang dan pilih lokasi ini, atau tekan di bawah.",locDel:"Padam lokasi \"{x}\"? Barangnya akan menjadi Belum ditetapkan.",allLocs:"Semua lokasi",addHere:"+ Tambah barang ke lokasi ini",allOk:"Semua OK"}
 };
 const SAMPLE=[
 ["detergent","Detergent","Sabun basuh","detergent","laundry",1,"bottle",1,"shared",0.5],
@@ -519,9 +591,9 @@ const SAMPLE=[
 ["soy","Soy sauce","Kicap","soy","kitchen",2,"bottle",1,"shared",0.5],
 ["eggs","Eggs","Telur","egg","kitchen",10,"pcs",6,"shared",7],
 ["chili","Chili","Cili","chili","kitchen",8,"pcs",4,"shared",3],
-["shampoo","Shampoo","Syampu","shampoo","bath",1,"bottle",1,"o1",0.3],
-["facewash","Facial wash","Pencuci muka","facewash","bath",1,"tube",1,"o1",0.25],
-["toothbrush","Toothbrush","Berus gigi","toothbrush","bath",4,"pcs",2,"o2",0.1],
+["shampoo","Shampoo","Syampu","shampoo","bath",1,"bottle",1,"shared",0.3],
+["facewash","Facial wash","Pencuci muka","facewash","bath",1,"tube",1,"shared",0.25],
+["toothbrush","Toothbrush","Berus gigi","toothbrush","bath",4,"pcs",2,"shared",0.1],
 ["toothpaste","Toothpaste","Ubat gigi","toothpaste","bath",0,"tube",1,"shared",0.5],
 ["bodywash","Body wash","Sabun mandi","soap","bath",2,"bottle",1,"shared",0.5],
 ["tp","Toilet paper","Tisu tandas","tp","other",8,"roll",4,"shared",3],
@@ -553,8 +625,8 @@ function sample(lang){
   logs.sort((a,b)=>b.t-a.t);
   const tp=items.find(i=>i.k==="toothpaste"),br=items.find(i=>i.k==="bread");
   return{v:2,lang:lang||"en",mascot:"bunny",user:"",of:"all",
-    owners:[{id:"o1",name:"Afifah",color:OCOL[1]},{id:"o2",name:"Adik",color:OCOL[2]}],
-    cats:defCats(),items,logs,
+    owners:[],noSampleOwners:1,meta:{t:0,by:""},
+    cats:defCats(),items,logs,locs:[],
     grocery:[{id:uid(),name:tp.name,qty:2,done:false,itemId:tp.id,owner:"shared"},{id:uid(),name:br.name,qty:1,done:false,itemId:br.id,owner:"shared"}]};
 }
 const EMAP={"🧴":"detergent","🌸":"softener","🫧":"spray","🍅":"ketchup","🫚":"ginger","🧄":"garlic","🧅":"onion","🍚":"sack","🛢️":"oil","🧂":"salt","🫙":"soy","🥚":"egg","🪥":"toothbrush","🦷":"toothpaste","🧼":"soap","🧻":"tp","🗑️":"trash","🌶️":"chili","🥛":"milk","☕":"coffee","🍜":"noodles","🥫":"can","🍯":"sugar","🧺":"basket","👕":"basket","🧦":"basket","🧽":"sponge","🪣":"powder","🍳":"pot","🪒":"razor","💆":"lotion","🩹":"medkit","💡":"bulb","🔋":"battery","🧹":"broom","🪳":"spray","🕯️":"bulb","📦":"box"};
@@ -573,35 +645,57 @@ function load(){
 }
 S=load();
 function normalize(){
-  ["owners","cats","items","logs","grocery"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+  ["owners","cats","items","logs","grocery","locs"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
   if(!S.cats.length)S.cats=defCats();if(!S.cats.some(c=>c.id==="other"))S.cats.push(defCats()[3]);
   if(S.lang!=="ms")S.lang="en";if(MASC.indexOf(S.mascot)<0)S.mascot="bunny";
   if(S.of!=="all"&&S.of!=="shared"&&!S.owners.some(o=>o.id===S.of))S.of="all";
 }
 normalize();
-const COLS=["items","grocery","owners","cats","logs"];let snap={};
+if(!S.noSampleOwners){const old={o1:"Afifah",o2:"Adik"};const rm=S.owners.filter(o=>old[o.id]&&o.name===old[o.id]).map(o=>o.id);
+  if(rm.length){S.items.forEach(i=>{if(rm.indexOf(i.owner)>=0)i.owner="shared"});S.grocery.forEach(g=>{if(rm.indexOf(g.owner)>=0)g.owner="shared"});
+    S.logs.forEach(l=>{if(l.snap&&rm.indexOf(l.snap.owner)>=0)l.snap.owner="shared"});S.owners=S.owners.filter(o=>rm.indexOf(o.id)<0);if(rm.indexOf(S.of)>=0)S.of="all"}
+  S.noSampleOwners=1;S._ownerCleanup=rm.length}
+const COLS=["items","grocery","owners","cats","logs","locs"];let snap={};
 function recKey(r){const c=Object.assign({},r);delete c.u;return JSON.stringify(c)}
 function takeSnap(){snap={};COLS.forEach(k=>S[k].forEach(r=>snap[k+":"+r.id]=recKey(r)))}
-function stamp(){const now=Date.now(),seen={};S.del=S.del||{};
-  COLS.forEach(k=>S[k].forEach(r=>{const key=k+":"+r.id;seen[key]=1;if(snap[key]!==recKey(r))r.u=now;else if(r.u==null)r.u=0}));
-  Object.keys(snap).forEach(key=>{if(!seen[key])S.del[key]=now});takeSnap()}
+function stamp(){const now=Date.now(),seen={};let ch=false;S.del=S.del||{};
+  COLS.forEach(k=>S[k].forEach(r=>{const key=k+":"+r.id;seen[key]=1;if(snap[key]!==recKey(r)){r.u=now;ch=true}else if(r.u==null)r.u=0}));
+  Object.keys(snap).forEach(key=>{if(!seen[key]){S.del[key]=now;ch=true}});takeSnap();if(ch)S.meta={t:now,by:S.user||devName()};return ch}
 function save(){stamp();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast(t("couldNotSave"))}if(S.sync)schedulePush()}
 /* ---- family sync (Firebase Realtime Database REST) ---- */
 let pushT=null,busy=false,lastSync=0,syncErr=false;
 const famUrl=()=>S.sync.db.replace(/\/+$/,"")+"/households/"+S.sync.code+".json";
-function shared(){const o={del:S.del||{}};COLS.forEach(k=>o[k]=S[k]);return o}
+function shared(){const o={del:S.del||{},meta:S.meta||{t:0,by:""}};COLS.forEach(k=>o[k]=S[k]);return o}
+function canon(v){if(Array.isArray(v))return"["+v.map(canon).join(",")+"]";if(v&&typeof v==="object")return"{"+Object.keys(v).sort().filter(k=>v[k]!=null&&!(Array.isArray(v[k])&&!v[k].length)&&!(typeof v[k]==="object"&&!Array.isArray(v[k])&&!Object.keys(v[k]).length)).map(k=>JSON.stringify(k)+":"+canon(v[k])).join(",")+"}";return JSON.stringify(v)}
+function remoteShared(r){const o={del:(r&&r.del)||{},meta:(r&&r.meta)||{t:0,by:""}};COLS.forEach(k=>o[k]=(r&&r[k])?(Array.isArray(r[k])?r[k]:Object.values(r[k])):[]);return o}
 function mergeInto(r){if(!r)return;const del=Object.assign({},S.del||{});Object.keys(r.del||{}).forEach(k=>{del[k]=Math.max(del[k]||0,r.del[k])});
   COLS.forEach(k=>{const m={};(S[k]||[]).forEach(x=>m[x.id]=x);(Array.isArray(r[k])?r[k]:Object.values(r[k]||{})).forEach(x=>{if(!x||!x.id)return;const l=m[x.id];if(!l||(x.u||0)>(l.u||0))m[x.id]=x});
     let a=Object.values(m).filter(x=>!(del[k+":"+x.id]>=(x.u||0)));if(k==="logs")a.sort((p,q)=>q.t-p.t).splice(3000);S[k]=a});
-  S.del=del;normalize();takeSnap()}
+  S.del=del;if(r.meta&&(r.meta.t||0)>((S.meta&&S.meta.t)||0))S.meta=r.meta;normalize();takeSnap()}
 async function syncNow(silent){if(!S.sync||busy)return;busy=true;
-  try{const res=await fetch(famUrl(),{cache:"no-store"});if(!res.ok)throw 0;const r=await res.json();const before=JSON.stringify(shared());
-    mergeInto(r);localStorage.setItem(KEY,JSON.stringify(S));
-    if(JSON.stringify(shared())!==JSON.stringify(Object.assign({del:{}},r||{}))){const p=await fetch(famUrl(),{method:"PUT",body:JSON.stringify(shared())});if(!p.ok)throw 0}
-    lastSync=Date.now();syncErr=false;if(JSON.stringify(shared())!==before)renderAll()}
+  try{const res=await fetch(famUrl(),{cache:"no-store"});if(!res.ok)throw 0;const r=await res.json();const before=canon(shared());
+    if(r===null){throw 0}
+    members=(r&&r.members)||{};mergeInto(r);localStorage.setItem(KEY,JSON.stringify(S));
+    if(canon(shared())!==canon(remoteShared(r))){const p=await fetch(famUrl(),{method:"PATCH",body:JSON.stringify(shared())});if(!p.ok)throw 0}
+    await heartbeat(false);
+    lastSync=Date.now();syncErr=false;if(canon(shared())!==before)renderAll();else renderFamStrip()}
   catch(e){syncErr=true;if(!silent)toast(t("sErr"))}
-  busy=false;renderSyncStatus()}
+  busy=false;renderSyncStatus();renderFamStrip();if($("famModal").classList.contains("show"))renderFam()}
+let members={},lastBeat=0;
+const DKEY="homeStockBuddy_device";
+function devId(){let d=localStorage.getItem(DKEY);if(!d){d="d"+uid();localStorage.setItem(DKEY,d)}return d}
+function devType(){const u=navigator.userAgent||"";if(/iPhone|iPod/.test(u))return"iPhone";if(/iPad/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return"iPad";if(/Android/.test(u))return"Android";return"Computer"}
+function devName(){return S.user||devType()}
+const memUrl=id=>S.sync.db.replace(/\/+$/,"")+"/households/"+S.sync.code+"/members/"+id+".json";
+async function heartbeat(force){if(!S.sync)return;const now=Date.now();if(!force&&now-lastBeat<30000)return;
+  const me={name:S.user||"",dev:devType(),seen:now,joined:(members[devId()]&&members[devId()].joined)||now};
+  try{const p=await fetch(memUrl(devId()),{method:"PUT",body:JSON.stringify(me)});if(p.ok){lastBeat=now;members[devId()]=me}}catch(e){}}
+const ONLINE=3*60*1000;
+function memList(){return Object.keys(members||{}).map(id=>Object.assign({id},members[id])).filter(m=>m&&m.seen).sort((a,b)=>(b.id===devId())-(a.id===devId())||b.seen-a.seen)}
+const fullDT=ts=>new Date(ts).toLocaleString(loc(),{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true});
+const shortDT=ts=>new Date(ts).toLocaleString(loc(),{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true});
 function schedulePush(){clearTimeout(pushT);pushT=setTimeout(()=>syncNow(true),1200)}
+function ago(ts){const m=Math.round((Date.now()-ts)/60000);if(m<1)return t("justNow");if(m<60)return t("minAgo",{n:m});const h=Math.round(m/60);if(h<24)return t("hrAgo",{n:h});return fullDT(ts)}
 setInterval(()=>{if(S.sync&&!document.hidden)syncNow(true)},8000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.sync)syncNow(true)});
 function renderSyncStatus(){const st=$("syncStatus");if(!st)return;$("syncOff").style.display=S.sync?"none":"block";$("syncOn").style.display=S.sync?"block":"none";
@@ -610,7 +704,7 @@ function renderSyncStatus(){const st=$("syncStatus");if(!st)return;$("syncOff").
 function cleanDb(v){v=(v||"").trim();if(!/^https?:\/\/[^\s\/]+/.test(v))return"";return v.replace(/\/+$/,"").replace(/\.json$/,"")}
 async function joinFam(db,code,quiet){code=(code||"").trim().toUpperCase();S.syncDb=db;
   try{const r=await (await fetch(db+"/households/"+code+".json",{cache:"no-store"})).json();if(!r){toast(t("noFam"));return}
-    COLS.forEach(k=>S[k]=[]);S.del={};snap={};S.sync={db,code};mergeInto(r);S.of="all";localStorage.setItem(KEY,JSON.stringify(S));lastSync=Date.now();renderAll();renderSyncStatus();toast(t("joined"))}
+    COLS.forEach(k=>S[k]=[]);S.del={};snap={};S.sync={db,code};mergeInto(r);S.of="all";localStorage.setItem(KEY,JSON.stringify(S));lastSync=Date.now();members=r.members||{};await heartbeat(true);renderAll();renderSyncStatus();toast(t("joined"))}
   catch(e){toast(t("sErr"))}}
 
 /* helpers */
@@ -627,6 +721,8 @@ const ST={ok:"p-ok",low:"p-low",out:"p-out"},STL={ok:"sOk",low:"sLow",out:"sOut"
 const ownOk=o=>S.of==="all"||o===S.of;
 const vItems=()=>S.items.filter(i=>ownOk(i.owner));
 const itemById=id=>S.items.find(i=>i.id===id);
+const locById=id=>id?S.locs.find(l=>l.id===id):null;
+const locName=id=>{const l=locById(id);return l?l.name:""};
 function logInfo(l){const it=itemById(l.itemId);return it?{name:nm(it),icon:it.icon,cat:it.cat,owner:it.owner,unit:it.unit,it}:{name:l.snap.k&&SNAME[l.snap.k]?SNAME[l.snap.k][S.lang]:l.snap.name,icon:l.snap.icon,cat:l.snap.cat,owner:l.snap.owner,unit:l.snap.unit,it:null}}
 const loc=()=>S.lang==="ms"?"ms-MY":"en-GB";
 const dstr=ts=>new Date(ts).toLocaleDateString(loc(),{day:"numeric",month:"short"});
@@ -654,10 +750,10 @@ document.querySelectorAll("[data-ic]").forEach(e=>e.innerHTML=icon(e.dataset.ic)
 
 /* nav */
 let page="home";
-document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.page==="locs"&&page==="locs")curLoc=null;go(b.dataset.page)}));
 function go(p){page=p;document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id==="page-"+p));
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.page===p));
-  $("fab").style.display=(p==="home"||p==="stock")?"block":"none";window.scrollTo(0,0);render()}
+  $("fab").style.display=(p==="home"||p==="stock"||p==="locs")?"block":"none";window.scrollTo(0,0);render()}
 
 /* header */
 function renderHeader(){
@@ -674,7 +770,7 @@ $("ownerBar").addEventListener("click",e=>{const b=e.target.closest("[data-o]");
 /* item row */
 function row(i){const st=status(i),c=catOf(i.cat);
   return `<div class="item ${st==="ok"?"":st}" data-id="${i.id}"><div class="tile" style="background:${c.color}" data-act="open">${icon(i.icon)}</div>
-  <div class="info" data-act="open"><div class="name">${esc(nm(i))}</div><div class="meta"><span class="pill ${ST[st]}">${t(STL[st])}</span><span class="own">${av(i.owner)}${esc(oName(i.owner))}</span><span>${t("alertAt",{n:fmt(i.min)})}</span></div></div>
+  <div class="info" data-act="open"><div class="name">${esc(nm(i))}</div><div class="meta"><span class="pill ${ST[st]}">${t(STL[st])}</span><span class="own">${av(i.owner)}${esc(oName(i.owner))}</span>${i.loc&&locById(i.loc)?`<span class="locb">📍 ${esc(locName(i.loc))}</span>`:""}<span>${t("alertAt",{n:fmt(i.min)})}</span></div></div>
   <div class="qty"><button class="qb m" data-act="dec" type="button" aria-label="−">−</button><div class="qn"><span>${fmt(i.qty)}</span><small>${esc(i.unit)}</small></div><button class="qb p" data-act="inc" type="button" aria-label="+">+</button></div></div>`}
 function emptyBox(ic,msg){return `<div class="card empty"><div class="ei">${icon(ic)}</div>${msg}</div>`}
 
@@ -697,7 +793,7 @@ function renderStock(){
   $("catChips").innerHTML=`<button class="chip ${fCat==="all"?"on":""}" data-cat="all" type="button">🌈 ${t("all")}</button>`+S.cats.map(c=>`<button class="chip ${fCat===c.id?"on":""}" data-cat="${c.id}" type="button"><span class="ci">${icon(c.icon)}</span>${esc(catName(c))}</button>`).join("");
   $("statusChips").innerHTML=[["all","allStatus"],["out","sOut"],["low","sLow"],["ok","sOk"]].map(([k,l])=>`<button class="chip ${fSt===k?"on":""}" data-st="${k}" type="button">${t(l)}</button>`).join("");
   const q=$("q").value.trim().toLowerCase(),o={out:0,low:1,ok:2};
-  const list=vItems().filter(i=>(fCat==="all"||i.cat===fCat)&&(fSt==="all"||status(i)===fSt)&&(!q||nm(i).toLowerCase().includes(q)||(i.note||"").toLowerCase().includes(q)))
+  const list=vItems().filter(i=>(fCat==="all"||i.cat===fCat)&&(fSt==="all"||status(i)===fSt)&&(!q||nm(i).toLowerCase().includes(q)||(i.note||"").toLowerCase().includes(q)||locName(i.loc).toLowerCase().includes(q)))
     .sort((a,b)=>o[status(a)]-o[status(b)]||nm(a).localeCompare(nm(b)));
   $("stockList").innerHTML=list.length?list.map(row).join(""):emptyBox("box",t("noItems"));
 }
@@ -800,7 +896,7 @@ function renderDetail(){const i=itemById(dId);if(!i){hide("detailModal");return}
   const last=S.logs.find(l=>l.itemId===i.id&&l.type==="use");const hs=S.logs.filter(l=>l.itemId===i.id).slice(0,8);
   $("dTitle").textContent=nm(i);
   $("dBody").innerHTML=`<div class="dhead"><div class="tile" style="background:${c.color}">${icon(i.icon)}</div><div style="min-width:0"><h4>${esc(nm(i))}</h4>
-  <div class="meta"><span class="pill ${ST[st]}">${t(STL[st])}</span><span class="tag">${esc(catName(c))}</span><span class="own">${av(i.owner)}${esc(oName(i.owner))}</span></div>${i.note?`<div class="hint">${esc(i.note)}</div>`:""}</div></div>
+  <div class="meta"><span class="pill ${ST[st]}">${t(STL[st])}</span><span class="tag">${esc(catName(c))}</span><span class="own">${av(i.owner)}${esc(oName(i.owner))}</span>${i.loc&&locById(i.loc)?`<span class="tag loc" data-goloc="${i.loc}">📍 ${esc(locName(i.loc))}</span>`:""}</div>${i.note?`<div class="hint">${esc(i.note)}</div>`:""}</div></div>
   <div class="dqty"><button class="qb m" type="button" data-d="dec">−</button><div class="qn">${fmt(i.qty)}<small>${esc(i.unit)} · ${t("alertAt",{n:fmt(i.min)})}</small></div><button class="qb p" type="button" data-d="inc">+</button></div>
   <div class="drec"><input class="in" id="dAmt" type="number" min="0.01" step="any" value="1" inputmode="decimal" aria-label="${t("amount")}"><button class="btn" type="button" data-d="use">${t("recordUse")}</button><button class="btn mint" type="button" data-d="add">${t("addStock")}</button></div>
   <div class="dstats"><div><b>${fmt(r.used)} ${esc(i.unit)}</b><span>${t("used30")}</span></div><div><b>${fmt(r.perDay*7)} ${esc(i.unit)}</b><span>${t("avgW")}</span></div>
@@ -813,6 +909,7 @@ $("dBody").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(
   else if(a==="list"){const ok=addToList("",needQty(i),i.id);save();renderAll();toast(ok?t("added",{x:nm(i)}):t("inList"))}
   else if(a==="edit")openItem(i.id)});
 $("dEdit").addEventListener("click",()=>openItem(dId));
+$("dBody").addEventListener("click",e=>{const g=e.target.closest("[data-goloc]");if(g){hide("detailModal");curLoc=g.dataset.goloc;go("locs")}});
 
 /* sheets */
 function show(id){$(id).classList.add("show")}function hide(id){$(id).classList.remove("show")}
@@ -824,27 +921,31 @@ function picker(el,sel,onPick){el.innerHTML=ICON_GROUPS.map(([g,arr])=>`<div cla
   el.onclick=e=>{const b=e.target.closest("[data-ik]");if(!b)return;el.querySelectorAll("[data-ik]").forEach(x=>x.classList.toggle("on",x===b));onPick(b.dataset.ik)}}
 
 /* item form */
-let eId=null,mCat="kitchen",mIcon="pot",mOwner="shared",iconTouched=false;
+let eId=null,mCat="kitchen",mIcon="pot",mOwner="shared",mLoc="",iconTouched=false,backToDetail=false;
 function drawForm(){
   $("fCats").innerHTML=S.cats.map(c=>`<button type="button" data-c="${c.id}" class="${mCat===c.id?"on":""}"><span class="ci" style="background:${c.color}">${icon(c.icon)}</span>${esc(catName(c))}</button>`).join("");
   $("fOwners").innerHTML=ownerList().map(o=>`<button type="button" data-ow="${o.id}" class="${mOwner===o.id?"on":""}">${av(o.id,"lg")}${esc(oName(o.id))}</button>`).join("")+`<button type="button" class="new" data-ow="+">${t("newOwnerBtn")}</button>`;
+  $("fLocs").innerHTML=`<button type="button" data-lc="" class="${!mLoc?"on":""}"><span class="ci">${icon("pin")}</span>${t("noLoc")}</button>`+S.locs.map(l=>`<button type="button" data-lc="${l.id}" class="${mLoc===l.id?"on":""}"><span class="ci" style="background:${l.color}">${icon(l.icon)}</span>${esc(l.name)}</button>`).join("")+`<button type="button" class="new" data-lc="+">${t("newOwnerBtn")}</button>`;
 }
 $("fCats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;mCat=b.dataset.c;if(!eId&&!iconTouched){mIcon=catOf(mCat).icon;picker($("fIcons"),mIcon,k=>{mIcon=k;iconTouched=true})}drawForm()});
+$("fLocs").addEventListener("click",e=>{const b=e.target.closest("[data-lc]");if(!b)return;if(b.dataset.lc==="+"){openLoc(null,id=>{mLoc=id;drawForm()});return}mLoc=b.dataset.lc;drawForm()});
 $("fOwners").addEventListener("click",e=>{const b=e.target.closest("[data-ow]");if(!b)return;if(b.dataset.ow==="+"){openOwner(null,id=>{mOwner=id;drawForm()});return}mOwner=b.dataset.ow;drawForm()});
-function openItem(id){eId=id||null;const i=id&&itemById(id);iconTouched=false;
-  if(i){mCat=i.cat;mIcon=i.icon;mOwner=i.owner;$("fName").value=nm(i);$("fQty").value=fmt(i.qty);$("fUnit").value=i.unit;$("fMin").value=fmt(i.min);$("fNote").value=i.note||"";$("mTitle").textContent=t("editItem");$("fDelete").style.display="block"}
-  else{mCat=(page==="stock"&&fCat!=="all")?fCat:"kitchen";mIcon=catOf(mCat).icon;mOwner=S.of==="all"?"shared":S.of;$("itemForm").reset();$("fQty").value=1;$("fMin").value=1;$("mTitle").textContent=t("newItem");$("fDelete").style.display="none"}
+function openItem(id,presetLoc){eId=id||null;const i=id&&itemById(id);iconTouched=false;backToDetail=!!(id&&$("detailModal").classList.contains("show"));hide("detailModal");
+  if(i){mCat=i.cat;mIcon=i.icon;mOwner=i.owner;mLoc=(i.loc&&locById(i.loc))?i.loc:"";$("fName").value=nm(i);$("fQty").value=fmt(i.qty);$("fUnit").value=i.unit;$("fMin").value=fmt(i.min);$("fNote").value=i.note||"";$("mTitle").textContent=t("editItem");$("fDelete").style.display="block"}
+  else{mCat=(page==="stock"&&fCat!=="all")?fCat:"kitchen";mIcon=catOf(mCat).icon;mOwner=S.of==="all"?"shared":S.of;mLoc=presetLoc||((page==="locs"&&curLoc&&curLoc!=="_none")?curLoc:"");$("itemForm").reset();$("fQty").value=1;$("fMin").value=1;$("mTitle").textContent=t("newItem");$("fDelete").style.display="none"}
   drawForm();picker($("fIcons"),mIcon,k=>{mIcon=k;iconTouched=true});show("itemModal");$("itemModal").querySelector(".shb").scrollTop=0}
 $("fab").addEventListener("click",()=>openItem(null));
 $("itemForm").addEventListener("submit",e=>{e.preventDefault();const name=$("fName").value.trim();if(!name){toast(t("typeName"));$("fName").focus();return}
   const dup=S.items.find(x=>x.id!==eId&&(nm(x).toLowerCase()===name.toLowerCase()));if(dup){toast(t("exists"));return}
-  const d={icon:mIcon,cat:mCat,owner:mOwner,qty:num($("fQty").value,0),unit:$("fUnit").value.trim()||"pcs",min:num($("fMin").value,0),note:$("fNote").value.trim()};
+  const d={icon:mIcon,cat:mCat,owner:mOwner,loc:mLoc,qty:num($("fQty").value,0),unit:$("fUnit").value.trim()||"pcs",min:num($("fMin").value,0),note:$("fNote").value.trim()};
   if(eId){const i=itemById(eId);if(name!==nm(i)){i.name=name;delete i.k}Object.assign(i,d);toast(t("saved"))}
   else{S.items.push(Object.assign({id:uid(),name,created:Date.now()},d));toast(t("added",{x:name}))}
-  save();hide("itemModal");renderAll()});
+  save();hide("itemModal");renderAll();if(backToDetail&&eId){backToDetail=false;openDetail(eId)}});
+function backDetail(){if(backToDetail&&dId&&itemById(dId)){backToDetail=false;renderDetail();show("detailModal")}else backToDetail=false}
+$("itemModal").addEventListener("click",e=>{if(e.target===$("itemModal")||e.target.closest('[data-close="itemModal"]'))setTimeout(backDetail,0)});
 $("fDelete").addEventListener("click",()=>{const i=itemById(eId);if(!i)return;if(!confirm(t("confirmDel",{x:nm(i)})))return;
   S.logs.forEach(l=>{if(l.itemId===i.id)l.snap={name:nm(i),icon:i.icon,cat:i.cat,owner:i.owner,unit:i.unit}});
-  S.items=S.items.filter(x=>x!==i);S.grocery.forEach(g=>{if(g.itemId===i.id){g.name=nm(i);g.itemId=null;g.owner=i.owner}});save();hide("itemModal");hide("detailModal");renderAll()});
+  backToDetail=false;S.items=S.items.filter(x=>x!==i);S.grocery.forEach(g=>{if(g.itemId===i.id){g.name=nm(i);g.itemId=null;g.owner=i.owner}});save();hide("itemModal");hide("detailModal");renderAll()});
 
 /* owner sheet */
 let oId=null,oColor=OCOL[1],oCb=null;
@@ -872,7 +973,7 @@ function renderSettings(){
 }
 $("btnSettings").addEventListener("click",()=>{renderSettings();show("setModal")});
 $("mascots").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;S.mascot=b.dataset.m;save();renderSettings();renderHeader()});
-$("userName").addEventListener("input",()=>{S.user=$("userName").value.trim();save();renderHeader()});
+$("userName").addEventListener("input",()=>{S.user=$("userName").value.trim();save();renderHeader();clearTimeout(window._nb);window._nb=setTimeout(()=>heartbeat(true),800)});
 $("btnAddOwner").addEventListener("click",()=>openOwner(null));
 $("ownerList").addEventListener("click",e=>{const ed=e.target.closest("[data-eo]");if(ed){openOwner(ed.dataset.eo);return}const d=e.target.closest("[data-do]");if(!d)return;
   const o=S.owners.find(x=>x.id===d.dataset.do);if(!o||!confirm(t("ownerDel",{x:o.name})))return;
@@ -889,21 +990,84 @@ $("importFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)re
   r.readAsText(f);e.target.value=""});
 $("btnReset").addEventListener("click",()=>{if(!confirm(t("resetConfirm")))return;const l=S.lang,m=S.mascot,u=S.user;const sy=S.sync,sd=S.syncDb,dl=S.del;S=sample(l);S.sync=sy;S.syncDb=sd;S.del=dl;S.mascot=m;S.user=u;save();renderAll();hide("setModal");toast(t("resetDone"))});
 
+function updText(short){const m=S.meta;if(!m||!m.t)return t("neverUpd");return t("updAt",{d:short?shortDT(m.t):fullDT(m.t)})+(m.by?" · "+(short?m.by:t("by",{x:m.by})):"")}
+function renderFamStrip(){const el=$("famStrip");if(!el)return;
+  if(!S.sync){el.innerHTML=`<span class="fs-upd">🕒 ${esc(updText(true))}</span>`;return}
+  const ms=memList(),on=ms.filter(m=>Date.now()-m.seen<ONLINE).length,n=Math.max(ms.length,1);
+  el.innerHTML=`<span class="fs-mem"><span class="dot ${syncErr?"err":""}"></span>👨‍👩‍👧 ${t("membersN",{n})}</span><span class="fs-upd">🕒 ${esc(updText(true))}</span><span class="fs-go">›</span>`;
+  el.setAttribute("aria-label",t("membersN",{n})+", "+t("onlineN",{n:on})+". "+updText())}
+function renderFam(){if(!S.sync){hide("famModal");return}const ms=memList(),now=Date.now(),on=ms.filter(m=>now-m.seen<ONLINE).length,me=devId();
+  const rows=ms.length?ms.map(m=>{const isMe=m.id===me,online=now-m.seen<ONLINE,nmx=m.name||(isMe&&S.user)||t("unnamed");
+    return `<div class="mem"><span class="av">${esc(nmx.charAt(0).toUpperCase())}</span><div class="mi"><b>${esc(nmx)}${isMe?` <span class="tag">${t("thisPhone")}</span>`:""}</b>
+    <small><span class="dot ${online?"":"off"}"></span>${online?t("onlineNow"):t("lastSeen",{x:ago(m.seen)})} · ${esc(m.dev||"")}</small></div></div>`}).join(""):`<div class="empty" style="padding:8px">${t("noMembers")}</div>`;
+  const m=S.meta||{};
+  $("famBody").innerHTML=`<div class="fhero"><div class="big">${Math.max(ms.length,1)}</div><div class="lbl">${t("membersN",{n:Math.max(ms.length,1)})} · ${t("onlineN",{n:on})}</div><div class="code">${esc(S.sync.code)}</div></div>
+  ${S.user?"":`<div class="gl">${t("yourName")}</div><div class="addrow"><input id="famName" maxlength="20" placeholder="${t("namePh")}"><button class="btn" type="button" id="famNameSave">${t("save")}</button></div><p class="hint">${t("nameWhy")}</p>`}
+  <div class="gl">${t("members")}</div><div class="card">${rows}</div>
+  <div class="gl">${t("lastUpdated")}</div>
+  <div class="upd"><div class="tile">${icon("chart")}</div><div style="min-width:0"><b>${m.t?esc(fullDT(m.t)):"—"}</b><small>${m.t?(m.by?t("by",{x:esc(m.by)})+" · ":"")+ago(m.t):t("neverUpd")}</small></div></div>
+  <p class="hint">${syncErr?t("sErr"):t("sOn",{x:lastSync?new Date(lastSync).toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"}):"…"})}</p>
+  <div class="gactions"><button class="btn sm" type="button" id="famInvite">${t("invite")}</button><button class="btn mint sm" type="button" id="famSync">${t("syncNow")}</button></div>
+  <p class="hint">${t("memHint")}</p>`}
+$("famStrip").addEventListener("click",()=>{if(!S.sync){renderSettings();show("setModal");setTimeout(()=>{const b=$("syncBox");if(b)b.scrollIntoView({block:"center"})},150);return}renderFam();show("famModal");syncNow(true)});
+$("famBody").addEventListener("click",async e=>{if(e.target.closest("#famInvite")){$("btnInvite").click();return}
+  if(e.target.closest("#famSync")){await syncNow(false);toast("✅ "+t("synced"));return}
+  if(e.target.closest("#famNameSave")){const v=$("famName").value.trim();if(!v){toast(t("typeName"));return}S.user=v;save();renderHeader();await heartbeat(true);renderFam();renderFamStrip()}});
+setInterval(()=>{renderFamStrip();if($("famModal").classList.contains("show"))renderFam()},30000);
+/* stock locations */
+let curLoc=null,lId=null,lIcon="cabinet",lCb=null;
+function openLoc(id,cb){lId=id;lCb=cb||null;const l=locById(id);$("lTitle").textContent=t(l?"editLoc":"newLoc");$("lName").value=l?l.name:"";lIcon=l?l.icon:"cabinet";
+  $("lDelete").style.display=l?"block":"none";drawLocIcons();show("locModal");setTimeout(()=>$("lName").focus(),60)}
+function drawLocIcons(){$("lIcons").innerHTML=LOC_ICONS.map(k=>`<button type="button" data-li="${k}" class="${k===lIcon?"on":""}" aria-label="${k}">${icon(k)}</button>`).join("")}
+$("lIcons").addEventListener("click",e=>{const b=e.target.closest("[data-li]");if(b){lIcon=b.dataset.li;drawLocIcons()}});
+function saveLoc(){const n=$("lName").value.trim();if(!n){toast(t("typeName"));$("lName").focus();return}
+  const dup=S.locs.find(l=>l.id!==lId&&l.name.toLowerCase()===n.toLowerCase());if(dup){toast(t("exists"));return}
+  let id=lId;if(id){const l=locById(id);l.name=n;l.icon=lIcon}else{id=uid();S.locs.push({id,name:n,icon:lIcon,color:CCOL[S.locs.length%CCOL.length]})}
+  save();hide("locModal");if(lCb)lCb(id);renderAll();toast(t("saved"))}
+$("lSave").addEventListener("click",saveLoc);$("lSave2").addEventListener("click",saveLoc);
+$("lName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();saveLoc()}});
+$("lDelete").addEventListener("click",()=>{const l=locById(lId);if(!l||!confirm(t("locDel",{x:l.name})))return;
+  S.items.forEach(i=>{if(i.loc===l.id)i.loc=""});S.locs=S.locs.filter(x=>x!==l);if(curLoc===l.id)curLoc=null;save();hide("locModal");renderAll()});
+function locStats(items){const low=items.filter(i=>status(i)!=="ok").length;return low?`<span class="tag warn">${t("needN",{n:low})}</span>`:`<span class="tag ok">${t("allOk")}</span>`}
+function renderLocs(){const v=$("locView"),it=vItems();
+  if(curLoc&&curLoc!=="_none"&&!locById(curLoc))curLoc=null;
+  if(!curLoc){
+    const none=it.filter(i=>!i.loc||!locById(i.loc));
+    const cards=S.locs.map(l=>{const li=it.filter(i=>i.loc===l.id);return `<button class="lcard" type="button" data-loc="${l.id}"><div class="tile" style="background:${l.color}">${icon(l.icon)}</div><b>${esc(l.name)}</b><small>${t("itemsN",{n:li.length})}</small>${locStats(li)}</button>`}).join("");
+    const noneCard=none.length?`<button class="lcard dashed" type="button" data-loc="_none"><div class="tile">${icon("pin")}</div><b>${t("noLoc")}</b><small>${t("itemsN",{n:none.length})}</small>${locStats(none)}</button>`:"";
+    v.innerHTML=`<div class="sec" style="margin-top:2px"><h2>${t("locTitle")}</h2><button class="link" type="button" id="locAdd">${t("addLoc")}</button></div>
+      ${S.locs.length?`<p class="hint">${t("locHint")}</p>`:emptyBox("shelf",t("noLocs"))}
+      <div class="lgrid">${cards}${noneCard}<button class="lcard add" type="button" id="locAdd2"><div class="tile">＋</div><b>${t("addLoc").replace("+ ","")}</b></button></div>`;
+    return}
+  const isNone=curLoc==="_none",l=isNone?null:locById(curLoc);
+  const list=it.filter(i=>isNone?(!i.loc||!locById(i.loc)):i.loc===curLoc).sort((a,b)=>({out:0,low:1,ok:2})[status(a)]-({out:0,low:1,ok:2})[status(b)]||nm(a).localeCompare(nm(b)));
+  v.innerHTML=`<button class="backbtn" type="button" id="locBack">‹ ${t("allLocs")}</button>
+    <div class="lhead"><div class="tile" style="background:${l?l.color:"var(--tile)"}">${icon(l?l.icon:"pin")}</div><div style="flex:1;min-width:0"><h2>${esc(l?l.name:t("noLoc"))}</h2><small>${t("itemsN",{n:list.length})}</small></div>
+    ${l?`<button class="mini" type="button" id="locEdit" aria-label="${t("edit")}">✎ ${t("edit")}</button>`:""}</div>
+    <div id="locList">${list.length?list.map(row).join(""):emptyBox("box",t("locEmpty"))}</div>
+    ${l?`<button class="btn ghost" type="button" id="locAddItem" style="width:100%;margin-top:4px">${t("addHere")}</button>`:""}`}
+$("locView").addEventListener("click",e=>{
+  const c=e.target.closest("[data-loc]");if(c){curLoc=c.dataset.loc;window.scrollTo(0,0);renderLocs();return}
+  if(e.target.closest("#locAdd")||e.target.closest("#locAdd2")){openLoc(null);return}
+  if(e.target.closest("#locBack")){curLoc=null;renderLocs();return}
+  if(e.target.closest("#locEdit")){openLoc(curLoc);return}
+  if(e.target.closest("#locAddItem")){openItem(null,curLoc);return}
+  itemClick(e)});
 /* render */
-function render(){renderHeader();if(page==="home")renderHome();else if(page==="stock")renderStock();else if(page==="usage")renderUsage();else renderGrocery()}
+function render(){renderHeader();renderFamStrip();if(page==="home")renderHome();else if(page==="stock")renderStock();else if(page==="locs")renderLocs();else if(page==="usage")renderUsage();else renderGrocery()}
 function renderAll(){render();if($("detailModal").classList.contains("show"))renderDetail()}
 const _rs=renderSettings;renderSettings=function(){_rs();renderSyncStatus()};
 $("btnCreateFam").addEventListener("click",async()=>{const db=cleanDb($("dbUrl").value);if(!db){toast(t("needDb"));return}
   const code=Array.from({length:6},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
-  try{const p=await fetch(db+"/households/"+code+".json",{method:"PUT",body:JSON.stringify(shared())});if(!p.ok)throw 0;S.sync={db,code};S.syncDb=db;localStorage.setItem(KEY,JSON.stringify(S));lastSync=Date.now();renderSyncStatus();toast(t("famCreated"))}
+  try{const p=await fetch(db+"/households/"+code+".json",{method:"PUT",body:JSON.stringify(shared())});if(!p.ok)throw 0;S.sync={db,code};S.syncDb=db;localStorage.setItem(KEY,JSON.stringify(S));lastSync=Date.now();members={};await heartbeat(true);renderSyncStatus();renderFamStrip();toast(t("famCreated"))}
   catch(e){toast(t("sErr"))}});
 $("btnJoin").addEventListener("click",()=>{const db=cleanDb($("dbUrl").value);if(!db){toast(t("needDb"));return}joinFam(db,$("joinCode").value)});
 $("btnSyncNow").addEventListener("click",()=>syncNow(false));
-$("btnLeave").addEventListener("click",()=>{if(!confirm(t("leaveQ")))return;S.sync=null;localStorage.setItem(KEY,JSON.stringify(S));renderSyncStatus()});
+$("btnLeave").addEventListener("click",async()=>{if(!confirm(t("leaveQ")))return;try{await fetch(memUrl(devId()),{method:"DELETE"})}catch(e){}members={};S.sync=null;localStorage.setItem(KEY,JSON.stringify(S));renderSyncStatus();renderFamStrip();hide("famModal")});
 $("btnInvite").addEventListener("click",async()=>{const link=location.origin+location.pathname+"?db="+encodeURIComponent(S.sync.db)+"&fam="+S.sync.code;const txt=t("inviteMsg")+"\n"+link;
   try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(txt);toast(t("copied"))}catch(e){window.prompt("",link)}});
-takeSnap();applyLang();save();render();
+takeSnap();if(!S.meta){const lt=(S.logs[0]&&S.logs[0].t)||0;S.meta={t:lt,by:(S.logs[0]&&S.logs[0].by)||""}}applyLang();save();render();
 (function(){const q=new URLSearchParams(location.search),db=cleanDb(q.get("db")||""),fam=q.get("fam");
   if(db&&fam){history.replaceState(null,"",location.pathname);if(!S.sync||S.sync.code!==fam.toUpperCase())joinFam(db,fam);}
   else if(S.sync)syncNow(true)})();
