@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9575cd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Home Stock">
+<title>Home Stock Buddy</title>
+<style>
+:root{--pu:#9575cd;--pu2:#7e5fc0;--pul:#efe9fb;--tile:#f3f1f9;--bg:#f6f4fa;--card:#fff;--ink:#4b3f63;--muted:#9b93ad;
+--ok:#4fb58a;--low:#f2a65a;--out:#f27a8a;--sh:0 4px 14px rgba(110,85,170,.10)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Nunito","SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select{font-family:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:0}
+.ic{width:100%;height:100%;display:block}
+header{position:sticky;top:0;z-index:20;background:var(--pu);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 0 10px;box-shadow:0 4px 14px rgba(126,95,192,.3)}
+.hrow,.owners{max-width:720px;margin:0 auto;padding:0 14px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mascot{width:44px;height:44px;border-radius:15px;background:#fff;padding:3px;flex:0 0 44px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-3px) rotate(3deg)}}
+h1{font-size:16.5px;margin:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:12.5px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtns{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.langsw{display:flex;background:rgba(255,255,255,.22);border-radius:999px;padding:3px}
+.langsw button{padding:6px 10px;border-radius:999px;font-weight:800;font-size:13px;color:#fff}
+.langsw button.on{background:#fff;color:var(--pu2)}
+.gearbtn{width:38px;height:38px;border-radius:12px;background:#fff;padding:5px}
+.owners{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:none}
+.owners::-webkit-scrollbar{display:none}
+.och{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;font-weight:800;font-size:13.5px;white-space:nowrap}
+.och.txt{padding:7px 13px}
+.och.on{background:#fff;color:var(--pu2)}
+.av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:12px;font-weight:900;flex:0 0 24px;overflow:hidden}
+.av.sh{background:#fff;padding:2px}
+.av.lg{width:30px;height:30px;font-size:14px;flex-basis:30px}
+.wrap{max-width:720px;margin:0 auto;padding:12px 14px}
+.page{display:none;animation:fade .22s ease}.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:4px 0 6px}
+@media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats.three{grid-template-columns:repeat(3,1fr)}
+.stat{background:#fff;border-radius:18px;padding:12px;box-shadow:var(--sh);display:flex;gap:10px;align-items:center;min-width:0}
+.stat .t{width:42px;height:42px;border-radius:13px;background:var(--tile);padding:5px;flex:0 0 42px}
+.stat b{font-size:22px;font-weight:900;display:block;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted);font-weight:700;display:block;overflow:hidden;text-overflow:ellipsis}
+.stats.three .stat{flex-direction:column;text-align:center;gap:4px;padding:10px 6px}
+.stats.three .stat b{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 8px;gap:8px}
+.sec h2{font-size:15px;margin:0;font-weight:900;color:var(--ink)}
+.link{color:var(--pu2);font-weight:800;font-size:13.5px}
+.card{background:#fff;border-radius:18px;padding:12px;box-shadow:var(--sh);margin-bottom:10px}
+.empty{text-align:center;color:var(--muted);padding:18px 10px;font-weight:700}
+.empty .ei{width:64px;height:64px;margin:0 auto 6px;background:var(--tile);border-radius:20px;padding:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff;font-weight:800;font-size:13.5px;box-shadow:0 2px 6px rgba(0,0,0,.05);border:2px solid transparent;white-space:nowrap}
+.chip .ci{width:22px;height:22px}
+.chip.on{border-color:var(--pu);background:var(--pul);color:var(--pu2)}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:2px 12px;box-shadow:var(--sh);margin:2px 0 10px}
+.search input{border:none;outline:none;flex:1;padding:11px 0;background:transparent;min-width:0}
+.tile{width:50px;height:50px;border-radius:16px;background:var(--tile);padding:6px;flex:0 0 50px}
+.item{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:9px;margin-bottom:9px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.item::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--ok)}
+.item.low::before{background:var(--low)}.item.out::before{background:var(--out)}
+.info{flex:1;min-width:0;cursor:pointer}
+.name{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:12px;color:var(--muted);font-weight:700;margin-top:3px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill{font-size:10.5px;padding:2px 8px;border-radius:999px;font-weight:900;color:#fff}
+.p-ok{background:var(--ok)}.p-low{background:var(--low)}.p-out{background:var(--out)}
+.own{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.own .av{width:16px;height:16px;flex-basis:16px;font-size:9px}
+.qty{display:flex;align-items:center;gap:3px}
+.qb{width:34px;height:34px;border-radius:11px;font-size:21px;font-weight:900;display:grid;place-items:center;line-height:1}
+.qb.m{background:#fde8ec;color:#e0607a}.qb.p{background:#e3f6ee;color:#2f9e72}
+.qb:active{transform:scale(.86)}
+.qn{min-width:36px;text-align:center;font-weight:900;font-size:17px;line-height:1.1}
+.qn small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.pop{animation:pop .3s ease}@keyframes pop{50%{transform:scale(1.35)}}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ccard{background:#fff;border-radius:18px;padding:12px;box-shadow:var(--sh);text-align:left;display:flex;flex-direction:column;gap:6px}
+.ccard .row{display:flex;align-items:center;gap:8px}
+.ccard .tile{width:42px;height:42px;flex-basis:42px;border-radius:13px;padding:5px}
+.ccard b{font-weight:900;font-size:14px;line-height:1.15}
+.ccard small{color:var(--muted);font-weight:700;font-size:12px}
+.bar{height:7px;border-radius:9px;background:var(--tile);overflow:hidden}
+.bar div{height:100%;background:var(--pu);border-radius:9px}
+.bar.g div{background:var(--ok)}
+.fab{position:fixed;right:18px;bottom:calc(90px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--pu);color:#fff;font-size:32px;font-weight:700;box-shadow:0 8px 18px rgba(126,95,192,.45);z-index:25;line-height:1}
+.fab:active{transform:scale(.9)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;box-shadow:0 -3px 14px rgba(0,0,0,.06);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;font-weight:800;color:var(--muted);padding:5px 0;border-radius:14px;position:relative}
+nav .ni{width:28px;height:28px;filter:grayscale(.85);opacity:.7;transition:.2s}
+nav button.on{color:var(--pu2)}nav button.on .ni{filter:none;opacity:1;transform:translateY(-2px) scale(1.1)}
+.badge{position:absolute;top:0;left:calc(50% + 8px);background:var(--out);color:#fff;border-radius:999px;font-size:10px;padding:1px 6px;font-weight:900}
+.addrow{display:flex;gap:8px;margin:2px 0 10px}
+.addrow input{flex:1;min-width:0;border:2px solid #e6def6;border-radius:14px;padding:11px;outline:none;background:#fff}
+.addrow input:focus{border-color:var(--pu)}
+.addrow .q{flex:0 0 58px;text-align:center}
+.btn{padding:11px 15px;border-radius:14px;font-weight:800;background:var(--pu);color:#fff;box-shadow:0 4px 10px rgba(126,95,192,.3)}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:#fff;color:var(--pu2);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.btn.mint{background:var(--ok);box-shadow:0 4px 10px rgba(79,181,138,.35)}
+.btn.danger{background:var(--out);box-shadow:none}
+.btn.sm{padding:8px 12px;font-size:13.5px;border-radius:12px}
+.gitem{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:9px 10px;margin-bottom:8px;box-shadow:var(--sh)}
+.gitem .tile{width:38px;height:38px;flex-basis:38px;border-radius:12px;padding:4px}
+.check{width:28px;height:28px;border-radius:9px;border:2.5px solid #cbbde9;display:grid;place-items:center;flex:0 0 28px;color:#fff;font-weight:900;font-size:15px}
+.gitem.done .check{background:var(--ok);border-color:var(--ok)}
+.gitem.done .gname{text-decoration:line-through;color:var(--muted)}
+.gname{flex:1;font-weight:800;min-width:0;overflow-wrap:anywhere;font-size:14.5px}
+.gname small{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;font-size:11.5px;color:var(--muted);font-weight:700;text-decoration:none;margin-top:2px}
+.gq{font-size:12px;background:var(--pul);color:var(--pu2);padding:3px 9px;border-radius:999px;font-weight:900}
+.x{width:28px;height:28px;border-radius:9px;color:#b9aecb;font-size:16px;font-weight:900}
+.gactions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.suggest{display:flex;gap:8px;flex-wrap:wrap}
+.sugg{display:flex;align-items:center;gap:5px;background:#fff;border-radius:999px;padding:4px 11px 4px 4px;font-weight:800;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.sugg .ci{width:24px;height:24px;background:var(--tile);border-radius:50%;padding:2px}
+.hint{font-size:12px;color:var(--muted);font-weight:700;margin:4px 2px}
+.seg{display:flex;background:#fff;border-radius:14px;padding:4px;box-shadow:var(--sh);margin-bottom:10px}
+.seg button{flex:1;padding:8px 0;border-radius:10px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--pu);color:#fff}
+.bars{display:flex;align-items:flex-end;height:110px;gap:2px;padding-top:6px}
+.bars button{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end}
+.bars i{display:block;width:100%;background:var(--pu);border-radius:4px 4px 1px 1px;min-height:3px}
+.bars i.z{background:#e7e1f3}
+.bars button.today i{background:#f27a8a}
+.blabels{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);font-weight:700;margin-top:4px}
+.urow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1edf8}
+.urow:last-child{border-bottom:none}
+.urow .tile{width:40px;height:40px;flex-basis:40px;border-radius:12px;padding:5px}
+.urow .mid{flex:1;min-width:0}
+.urow .nm{font-weight:800;font-size:14px;display:flex;justify-content:space-between;gap:6px}
+.urow .nm span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow .sm{font-size:11.5px;color:var(--muted);font-weight:700;margin:2px 0 4px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;background:var(--pul);color:var(--pu2)}
+.tag.warn{background:#fde8ec;color:#d65670}
+.hrow2{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1edf8}
+.hrow2:last-child{border-bottom:none}
+.hrow2 .tile{width:36px;height:36px;flex-basis:36px;border-radius:11px;padding:4px}
+.hrow2 .mid{flex:1;min-width:0;font-size:13.5px;font-weight:800}
+.hrow2 .mid small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hq{font-weight:900;font-size:13.5px}.hq.use{color:#e0607a}.hq.add{color:#2f9e72}
+.undo{font-size:12px;font-weight:800;color:var(--pu2);background:var(--pul);padding:5px 9px;border-radius:9px}
+/* sheets */
+.overlay{position:fixed;inset:0;background:rgba(55,40,80,.42);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.overlay.top{z-index:56}
+.sheet{background:var(--bg);width:100%;max-width:560px;border-radius:24px 24px 0 0;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;animation:up .26s ease}
+@media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:24px}}
+@keyframes up{from{transform:translateY(50px);opacity:0}to{transform:none;opacity:1}}
+.shh{background:var(--pu);color:#fff;display:flex;align-items:center;gap:8px;padding:12px 10px;flex:0 0 auto}
+.shh h3{flex:1;margin:0;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shh button{width:40px;height:40px;border-radius:12px;color:#fff;font-size:24px;font-weight:700;display:grid;place-items:center}
+.shh button:active{background:rgba(255,255,255,.2)}
+.shb{padding:12px 14px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.gl{font-size:12.5px;color:var(--muted);font-weight:800;background:#eeebf5;border-radius:8px;padding:6px 10px;margin:14px 0 8px}
+.gl:first-child{margin-top:0}
+.in{width:100%;border:2px solid #e6def6;border-radius:12px;padding:11px 12px;outline:none;background:#fff}
+.in:focus{border-color:var(--pu)}
+.fbox{background:#fff;border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.grid3 label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.picker button{aspect-ratio:1;border-radius:16px;background:#fff;padding:9px;border:2px solid transparent;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.picker button.on{border-color:var(--pu);background:var(--pul)}
+.ipick{max-height:270px;overflow-y:auto;padding-right:2px}
+.ipick .gl{position:sticky;top:0;z-index:1}
+.sel{display:flex;gap:8px;flex-wrap:wrap}
+.sel button{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 5px;border-radius:999px;background:#fff;border:2px solid #ece6f7;font-weight:800;font-size:13.5px}
+.sel button .ci{width:26px;height:26px;background:var(--tile);border-radius:50%;padding:2px}
+.sel button.on{border-color:var(--pu);background:var(--pul);color:var(--pu2)}
+.sel button.new{padding:7px 13px;border-style:dashed;color:var(--pu2)}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.colors button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px transparent}
+.colors button.on{box-shadow:0 0 0 2px var(--pu)}
+.mrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f1edf8}
+.mrow:last-child{border-bottom:none}
+.mrow .mn{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mrow .tile{width:36px;height:36px;flex-basis:36px;border-radius:11px;padding:4px}
+.mini{font-size:13px;font-weight:800;padding:6px 10px;border-radius:9px;background:var(--pul);color:var(--pu2)}
+.mini.r{background:#fde8ec;color:#d65670}
+.mascots{display:flex;gap:10px}
+.mascots button{width:58px;height:58px;border-radius:18px;background:#fff;padding:6px;border:2px solid transparent}
+.mascots button.on{border-color:var(--pu);background:var(--pul)}
+.dhead{display:flex;align-items:center;gap:14px}
+.dhead .tile{width:76px;height:76px;flex-basis:76px;border-radius:22px;padding:9px;background:#fff;box-shadow:var(--sh)}
+.dhead h4{margin:0 0 6px;font-size:19px;font-weight:900}
+.dqty{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 4px}
+.dqty .qb{width:48px;height:48px;font-size:28px;border-radius:15px}
+.dqty .qn{font-size:32px;min-width:70px}
+.dqty .qn small{font-size:12.5px}
+.drec{display:flex;gap:8px;align-items:center;margin-top:10px}
+.drec input{flex:0 0 76px;text-align:center}
+.drec .btn{flex:1;padding:11px 6px;font-size:14px}
+.dstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dstats div{background:#fff;border-radius:14px;padding:10px;box-shadow:var(--sh)}
+.dstats b{display:block;font-size:17px;font-weight:900}
+.dstats span{font-size:11.5px;color:var(--muted);font-weight:800}
+.row-btns{display:flex;gap:8px;margin-top:14px}.row-btns .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;font-size:13.5px;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.float{position:fixed;pointer-events:none;font-size:20px;z-index:70;animation:flt .9s ease forwards}
+@keyframes flt{to{transform:translateY(-55px) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand"><div class="mascot" id="mascot"></div>
+      <div style="min-width:0"><h1>Home Stock Buddy</h1><div class="sub" id="greet"></div></div></div>
+    <div class="hbtns">
+      <div class="langsw" id="langSw" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ms">BM</button></div>
+      <button class="gearbtn" id="btnSettings" type="button" aria-label="Settings"></button>
+    </div>
+  </div>
+  <div class="owners" id="ownerBar"></div>
+</header>
+
+<main class="wrap">
+  <section class="page active" id="page-home">
+    <div class="stats" id="homeStats"></div>
+    <div class="sec"><h2 data-i18n="attention"></h2><button class="link" id="addAllLow" type="button" data-i18n="addAll"></button></div>
+    <div id="attention"></div>
+    <div class="sec"><h2 data-i18n="categories"></h2></div>
+    <div class="cgrid" id="catCards"></div>
+    <div class="sec"><h2 data-i18n="topUsed"></h2><button class="link" type="button" id="goUsage" data-i18n="seeAll"></button></div>
+    <div class="card" id="topUsed"></div>
+  </section>
+
+  <section class="page" id="page-stock">
+    <div class="search"><span style="width:22px;height:22px;display:block" id="searchIc"></span><input id="q" type="search" autocomplete="off" data-i18n-ph="search"></div>
+    <div class="chips" id="catChips"></div>
+    <div class="chips" id="statusChips"></div>
+    <div id="stockList"></div>
+    <p class="hint" data-i18n="tipStock"></p>
+  </section>
+
+  <section class="page" id="page-usage">
+    <div class="seg" id="periodSeg"><button type="button" data-p="7"></button><button type="button" data-p="30"></button><button type="button" data-p="90"></button></div>
+    <div class="chips" id="uCatChips"></div>
+    <div class="stats three" id="uStats"></div>
+    <div class="sec"><h2 data-i18n="daily"></h2><span class="hint" id="chartHint"></span></div>
+    <div class="card"><div class="bars" id="bars"></div><div class="blabels" id="blabels"></div></div>
+    <div class="sec"><h2 data-i18n="byCat"></h2></div>
+    <div class="card" id="byCat"></div>
+    <div class="sec"><h2 data-i18n="byItem"></h2></div>
+    <div class="card" id="byItem"></div>
+    <div class="sec"><h2 data-i18n="history"></h2></div>
+    <div class="card" id="history"></div>
+  </section>
+
+  <section class="page" id="page-grocery">
+    <form class="addrow" id="gForm">
+      <input id="gName" autocomplete="off" list="stockNames" data-i18n-ph="addGrocery">
+      <input id="gQty" class="q" type="number" min="1" value="1" inputmode="numeric" aria-label="Qty">
+      <button class="btn" type="submit" data-i18n="add"></button>
+    </form>
+    <datalist id="stockNames"></datalist>
+    <div class="sec" style="margin-top:4px"><h2 data-i18n="quick"></h2></div>
+    <div class="suggest" id="suggest"></div>
+    <div class="sec"><h2 data-i18n="myList"></h2><span class="hint" id="gCount"></span></div>
+    <div id="gList"></div>
+    <div class="gactions">
+      <button class="btn mint sm" id="btnRestock" type="button" data-i18n="restock"></button>
+      <button class="btn ghost sm" id="btnClearDone" type="button" data-i18n="clearTicked"></button>
+      <button class="btn ghost sm" id="btnShare" type="button" data-i18n="share"></button>
+    </div>
+    <p class="hint" data-i18n="gHint"></p>
+  </section>
+</main>
+
+<button class="fab" id="fab" type="button" aria-label="Add">+</button>
+<nav id="nav">
+  <button class="on" data-page="home" type="button"><span class="ni" data-ic="house"></span><span data-i18n="home"></span></button>
+  <button data-page="stock" type="button"><span class="ni" data-ic="box"></span><span data-i18n="stock"></span></button>
+  <button data-page="usage" type="button"><span class="ni" data-ic="chart"></span><span data-i18n="usage"></span></button>
+  <button data-page="grocery" type="button"><span class="ni" data-ic="cart"></span><span data-i18n="grocery"></span><span class="badge" id="navBadge" style="display:none"></span></button>
+</nav>
+
+<!-- item form -->
+<div class="overlay" id="itemModal"><div class="sheet" role="dialog" aria-modal="true">
+  <div class="shh"><button type="button" data-close="itemModal" aria-label="Back">‹</button><h3 id="mTitle"></h3><button type="submit" form="itemForm" aria-label="Save">✓</button></div>
+  <div class="shb"><form id="itemForm">
+    <div class="gl" data-i18n="itemName"></div>
+    <input class="in" id="fName" maxlength="40" required>
+    <div class="gl" data-i18n="category"></div>
+    <div class="sel" id="fCats"></div>
+    <div class="gl" data-i18n="owner"></div>
+    <div class="sel" id="fOwners"></div>
+    <div class="gl" data-i18n="amounts"></div>
+    <div class="grid3">
+      <div><label for="fQty" data-i18n="inStock"></label><input class="in" id="fQty" type="number" min="0" step="any" inputmode="decimal"></div>
+      <div><label for="fUnit" data-i18n="unit"></label><input class="in" id="fUnit" maxlength="12" list="units" placeholder="pcs"></div>
+      <div><label for="fMin" data-i18n="alertLe"></label><input class="in" id="fMin" type="number" min="0" step="any" inputmode="decimal"></div>
+    </div>
+    <datalist id="units"><option>pcs</option><option>bottle</option><option>pack</option><option>kg</option><option>g</option><option>L</option><option>ml</option><option>tube</option><option>roll</option><option>box</option><option>biji</option><option>botol</option><option>paket</option><option>gulung</option><option>ulas</option></datalist>
+    <div class="gl" data-i18n="note"></div>
+    <input class="in" id="fNote" maxlength="60" data-i18n-ph="notePh">
+    <div class="gl" data-i18n="icon"></div>
+    <div class="ipick" id="fIcons"></div>
+    <div class="row-btns">
+      <button class="btn danger" type="button" id="fDelete" data-i18n="del"></button>
+      <button class="btn" type="submit" data-i18n="save"></button>
+    </div>
+  </form></div>
+</div></div>
+
+<!-- detail -->
+<div class="overlay" id="detailModal"><div class="sheet" role="dialog" aria-modal="true">
+  <div class="shh"><button type="button" data-close="detailModal" aria-label="Back">‹</button><h3 id="dTitle"></h3><button type="button" id="dEdit" aria-label="Edit">✎</button></div>
+  <div class="shb" id="dBody"></div>
+</div></div>
+
+<!-- owner sheet -->
+<div class="overlay top" id="ownerModal"><div class="sheet" role="dialog" aria-modal="true">
+  <div class="shh"><button type="button" data-close="ownerModal" aria-label="Back">‹</button><h3 id="oTitle"></h3><button type="button" id="oSave" aria-label="Save">✓</button></div>
+  <div class="shb">
+    <div class="gl" data-i18n="ownerName"></div>
+    <input class="in" id="oName" maxlength="20" data-i18n-ph="ownerPh">
+    <div class="gl" data-i18n="colour"></div>
+    <div class="colors" id="oColors"></div>
+  </div>
+</div></div>
+
+<!-- category sheet -->
+<div class="overlay top" id="catModal"><div class="sheet" role="dialog" aria-modal="true">
+  <div class="shh"><button type="button" data-close="catModal" aria-label="Back">‹</button><h3 data-i18n="newCat"></h3><button type="button" id="cSave" aria-label="Save">✓</button></div>
+  <div class="shb">
+    <div class="gl" data-i18n="catName"></div>
+    <input class="in" id="cName" maxlength="24">
+    <div class="gl" data-i18n="icon"></div>
+    <div id="cIcons"></div>
+  </div>
+</div></div>
+
+<!-- settings -->
+<div class="overlay" id="setModal"><div class="sheet" role="dialog" aria-modal="true">
+  <div class="shh"><button type="button" data-close="setModal" aria-label="Back">‹</button><h3 data-i18n="settings"></h3><button type="button" data-close="setModal" aria-label="Done">✓</button></div>
+  <div class="shb">
+    <div class="gl" data-i18n="language"></div>
+    <div class="seg" id="setLang"><button type="button" data-l="en">English</button><button type="button" data-l="ms">Bahasa Melayu</button></div>
+    <div class="gl" data-i18n="buddy"></div>
+    <div class="mascots" id="mascots"></div>
+    <div class="gl" data-i18n="yourName"></div>
+    <input class="in" id="userName" maxlength="20">
+    <div class="gl" data-i18n="owners"></div>
+    <div class="fbox"><div id="ownerList"></div><button class="btn sm" type="button" id="btnAddOwner" style="margin-top:8px" data-i18n="addOwner"></button></div>
+    <div class="gl" data-i18n="cats"></div>
+    <div class="fbox"><div id="catList"></div><button class="btn sm" type="button" id="btnAddCat" style="margin-top:8px" data-i18n="addCat"></button></div>
+    <div class="gl" data-i18n="backup"></div>
+    <p class="hint" data-i18n="backupHint"></p>
+    <div class="gactions">
+      <button class="btn mint sm" id="btnExport" type="button" data-i18n="backupBtn"></button>
+      <button class="btn ghost sm" id="btnImport" type="button" data-i18n="restoreBtn"></button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+    <div class="gl" data-i18n="famShare"></div>
+    <div class="fbox" id="syncBox">
+      <p class="hint" id="syncStatus"></p>
+      <div id="syncOff">
+        <label class="hint" data-i18n="dbUrl"></label>
+        <input class="in" id="dbUrl" placeholder="https://xxxx-default-rtdb.asia-southeast1.firebasedatabase.app" autocomplete="off">
+        <div class="gactions"><button class="btn sm" type="button" id="btnCreateFam" data-i18n="createFam"></button></div>
+        <label class="hint" data-i18n="joinCode"></label>
+        <div class="addrow"><input id="joinCode" maxlength="12" placeholder="ABC123" autocomplete="off" style="text-transform:uppercase"><button class="btn ghost" type="button" id="btnJoin" data-i18n="join"></button></div>
+        <p class="hint" data-i18n="dbHelp"></p>
+      </div>
+      <div id="syncOn" style="display:none">
+        <div style="font-size:26px;font-weight:900;letter-spacing:3px;text-align:center;color:var(--pu2)" id="famCode"></div>
+        <div class="gactions">
+          <button class="btn sm" type="button" id="btnInvite" data-i18n="invite"></button>
+          <button class="btn mint sm" type="button" id="btnSyncNow" data-i18n="syncNow"></button>
+          <button class="btn ghost sm" type="button" id="btnLeave" data-i18n="leave"></button>
+        </div>
+        <p class="hint" data-i18n="syncHint"></p>
+      </div>
+    </div>
+    <div class="gl" data-i18n="danger"></div>
+    <div class="gactions"><button class="btn danger sm" id="btnReset" type="button" data-i18n="reset"></button></div>
+  </div>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const SK="#55456f",R="#f27a8a",Y="#ffd76a",B="#8fc7f2",G="#7fd1ae",P="#b9a7e8",PK="#f7b2c8",C="#fbe9c4",W="#fff",O="#f6b26b",DG="#5aa57e",LP="#e9e4f7";
+function face(x,y,s){s=s||1;return `<circle cx="${x-3.4*s}" cy="${y}" r="${1.25*s}" fill="${SK}" stroke="none"/><circle cx="${x+3.4*s}" cy="${y}" r="${1.25*s}" fill="${SK}" stroke="none"/><path d="M${x-1.6*s} ${y+2*s}q${1.6*s} ${1.6*s} ${3.2*s} 0" stroke-width="1.6"/><circle cx="${x-6*s}" cy="${y+2.3*s}" r="${1.5*s}" fill="#f7a1b3" stroke="none" opacity=".85"/><circle cx="${x+6*s}" cy="${y+2.3*s}" r="${1.5*s}" fill="#f7a1b3" stroke="none" opacity=".85"/>`}
+const ICONS={
+detergent:`<path d="M34 18h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4"/><rect x="8" y="14" width="28" height="28" rx="6" fill="${B}"/><rect x="13" y="7" width="12" height="7" rx="2" fill="${R}"/><rect x="12" y="21" width="20" height="15" rx="3" fill="${W}"/>${face(22,27.5,.85)}`,
+softener:`<path d="M18 11h12v4c5 2 8 6 8 11v12a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V26c0-5 3-9 8-11z" fill="${PK}"/><rect x="17" y="5" width="14" height="6" rx="2" fill="${P}"/><g fill="${W}"><circle cx="24" cy="25" r="3.2"/><circle cx="24" cy="35" r="3.2"/><circle cx="19" cy="30" r="3.2"/><circle cx="29" cy="30" r="3.2"/></g><circle cx="24" cy="30" r="2.6" fill="${Y}"/>`,
+spray:`<rect x="12" y="20" width="20" height="22" rx="5" fill="${G}"/><rect x="16" y="14" width="12" height="6" fill="${W}"/><path d="M12 6h16l6 6v2H14z" fill="${P}"/><g fill="${SK}" stroke="none"><circle cx="39" cy="7" r="1.3"/><circle cx="42" cy="11" r="1.3"/><circle cx="39" cy="15" r="1.3"/></g><rect x="16" y="25" width="12" height="11" rx="2" fill="${W}"/>`,
+powder:`<path d="M10 14l4-6h20l4 6" fill="${W}"/><rect x="10" y="14" width="28" height="28" rx="3" fill="${Y}"/><circle cx="24" cy="29" r="8" fill="${W}"/><circle cx="21" cy="27" r="2.4" fill="${B}"/><circle cx="27" cy="30" r="2" fill="${B}"/><circle cx="22" cy="33" r="1.5" fill="${B}"/>`,
+washer:`<rect x="8" y="5" width="32" height="38" rx="6" fill="${LP}"/><path d="M8 14h32"/><circle cx="14" cy="9.5" r="1.7" fill="${R}"/><circle cx="20" cy="9.5" r="1.7" fill="${Y}"/><rect x="28" y="8" width="8" height="3" rx="1.5" fill="${W}"/><circle cx="24" cy="28" r="10" fill="${W}"/><circle cx="24" cy="28" r="7" fill="${B}"/><path d="M17.5 29c2-2 4 2 6.5 0s4.5 2 6.5 0" stroke="${W}"/>`,
+basket:`<path d="M14 18c2-5 7-6 10-4 3-3 9-1 10 4" fill="${PK}"/><path d="M6 18h36l-4 24H10z" fill="${C}"/><path d="M12 24h24M13 30h22M14 36h20" stroke-width="1.6"/>`,
+pot:`<path d="M18 4c-2 2 2 3 0 5M24 3c-2 2 2 3 0 5M30 4c-2 2 2 3 0 5" stroke-width="1.6"/><path d="M4 22h6M38 22h6"/><path d="M10 18h28v16a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="${R}"/><rect x="20" y="11" width="8" height="4" rx="2" fill="${W}"/><path d="M8 16h32" stroke-width="3"/>${face(24,28)}`,
+ketchup:`<path d="M20 10h8l3 6c1 2 2 4 2 7v16a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V23c0-3 1-5 2-7z" fill="${R}"/><rect x="19" y="4" width="10" height="6" rx="2" fill="${W}"/><rect x="17" y="24" width="14" height="12" rx="3" fill="${W}"/>${face(24,29,.7)}`,
+soy:`<path d="M21 7h6v6c4 2 6 5 6 9v17a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V22c0-4 2-7 6-9z" fill="#9a7563"/><rect x="20" y="3" width="8" height="5" rx="1.5" fill="${R}"/><rect x="17" y="25" width="14" height="11" rx="2" fill="${C}"/><path d="M24 27c-2 3-2 5 0 6 2-1 2-3 0-6z" fill="#9a7563" stroke-width="1.4"/>`,
+oil:`<path d="M20 10h8v4c3 2 5 4 5 8v17a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V22c0-4 2-6 5-8z" fill="${Y}"/><rect x="19" y="4" width="10" height="6" rx="2" fill="${DG}"/><rect x="17" y="24" width="14" height="12" rx="3" fill="${W}"/><path d="M24 26c-3 4-3 7 0 8 3-1 3-4 0-8z" fill="${Y}" stroke-width="1.6"/>`,
+ginger:`<path d="M7 29c0-5 4-8 9-7 1-6 6-8 10-5 4-5 11-3 12 3 5 1 6 7 2 10 1 5-4 8-9 6-3 3-9 3-12 0-6 1-12-2-12-7z" fill="#f2c98b"/><path d="M16 22c1 2 1 4 0 6M38 20c-2 1-3 3-3 5" stroke-width="1.6"/>${face(24,30,.9)}`,
+garlic:`<path d="M24 5c1 5 4 8 9 11 7 4 9 10 7 16-2 7-8 10-16 10S10 39 8 32c-2-6 0-12 7-16 5-3 8-6 9-11z" fill="#fbf4ea"/><path d="M15 19c-4 7-4 15 0 21M33 19c4 7 4 15 0 21" stroke-width="1.6"/><path d="M20 42l-1 3M24 42v3M28 42l1 3" stroke-width="1.6"/>${face(24,30,.8)}`,
+onion:`<path d="M24 3v7M20 5l4 5 4-5"/><path d="M24 10c8 4 16 10 16 19 0 8-7 13-16 13S8 37 8 29c0-9 8-15 16-19z" fill="#c9a7e0"/><path d="M15 19c-3 5-3 12 1 17M33 19c3 5 3 12-1 17" stroke-width="1.6"/><path d="M21 42l-1 3M24 42v3M27 42l1 3" stroke-width="1.6"/>${face(24,29,.8)}`,
+chili:`<path d="M30 6c-2 0-3 3-3 6"/><path d="M27 14c6 0 9 5 7 11-3 10-14 17-24 16-2 0-2-2 0-3 9-3 13-9 13-17 0-4 1-7 4-7z" fill="${R}"/><path d="M22 15c2-4 8-4 10 0-3 2-7 2-10 0z" fill="${G}"/>`,
+rice:`<path d="M30 3l-6 14M37 5l-9 13" stroke-width="2"/><path d="M8 24c1-7 7-11 16-11s15 4 16 11" fill="${W}"/><path d="M5 24h38c-1 10-9 17-19 17S6 34 5 24z" fill="${B}"/>${face(24,31,.85)}`,
+sack:`<path d="M17 12c-6 6-9 14-9 21 0 6 5 9 16 9s16-3 16-9c0-7-3-15-9-21z" fill="${C}"/><path d="M17 12l-3-6h20l-3 6z" fill="${C}"/><path d="M16 12h16" stroke-width="3"/><path d="M24 22v14M24 26l-3-3M24 26l3-3M24 31l-3-3M24 31l3-3" stroke-width="1.6"/>`,
+salt:`<path d="M14 18c0-7 4-11 10-11s10 4 10 11z" fill="${P}"/><path d="M14 18h20v20a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="${W}"/><g fill="${SK}" stroke="none"><circle cx="20" cy="14" r="1"/><circle cx="24" cy="11" r="1"/><circle cx="28" cy="14" r="1"/></g>${face(24,29,.8)}`,
+sugar:`<rect x="11" y="14" width="26" height="28" rx="7" fill="#eef6fc"/><rect x="14" y="7" width="20" height="7" rx="2" fill="${PK}"/><rect x="16" y="29" width="7" height="7" rx="1.5" fill="${W}"/><rect x="25" y="30" width="7" height="7" rx="1.5" fill="${W}"/><rect x="20" y="21" width="7" height="7" rx="1.5" fill="${W}"/>`,
+spice:`<rect x="14" y="16" width="20" height="26" rx="4" fill="#f9d9c4"/><rect x="15" y="8" width="18" height="8" rx="2" fill="${R}"/><rect x="18" y="23" width="12" height="11" rx="2" fill="${W}"/><path d="M21 31c1-3 5-3 6 0" stroke="${O}" stroke-width="2.4"/>`,
+egg:`<path d="M24 5c8 0 14 12 14 22 0 9-6 15-14 15S10 36 10 27C10 17 16 5 24 5z" fill="#fff6e0"/>${face(24,28)}`,
+milk:`<path d="M14 16l4-9h12l4 9z" fill="${B}"/><rect x="14" y="16" width="20" height="26" rx="2" fill="${W}"/><path d="M14 22h20"/><path d="M24 26c-3 4-3 7 0 8 3-1 3-4 0-8z" fill="${B}" stroke-width="1.6"/>`,
+bread:`<path d="M8 21c0-6 7-10 16-10s16 4 16 10c0 3-2 4-3 4v15a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2V25c-1 0-3-1-3-4z" fill="#e8b07a"/><path d="M14 24c0-3 4-6 10-6s10 3 10 6v14H14z" fill="${C}" stroke="none"/>${face(24,30,.85)}`,
+noodles:`<path d="M26 3l-4 17M33 4l-7 17"/><path d="M10 22c2-4 4-4 6 0s4 4 6 0 4-4 6 0 4 4 6 0 4-4 4-2" stroke="#e8b07a" stroke-width="2.6"/><path d="M5 24h38c-1 10-9 17-19 17S6 34 5 24z" fill="${R}"/>${face(24,31,.85)}`,
+can:`<path d="M12 10v28c0 2 5 4 12 4s12-2 12-4V10" fill="${LP}"/><path d="M12 18c0 2 5 4 12 4s12-2 12-4v14c0 2-5 4-12 4s-12-2-12-4z" fill="${R}"/><ellipse cx="24" cy="10" rx="12" ry="4" fill="${LP}"/>${face(24,27,.8)}`,
+tomato:`<circle cx="24" cy="27" r="15" fill="${R}"/><path d="M24 13V7"/><path d="M16 13c3 0 6 1 8 3 2-2 5-3 8-3-2 3-5 4-8 4s-6-1-8-4z" fill="${G}"/>${face(24,29)}`,
+veg:`<path d="M24 42c-6 0-8-6-8-14 0-10-6-18 0-22 3-2 6 0 8 3 2-3 5-5 8-3 6 4 0 12 0 22 0 8-2 14-8 14z" fill="${G}"/><path d="M18 33c0 6 2 9 6 9s6-3 6-9z" fill="#e9f7ef"/><path d="M24 40V14M24 22l-5-4M24 27l5-4" stroke-width="1.6"/>`,
+fish:`<path d="M5 24c6-9 18-11 28-4l9-6v20l-9-6C23 35 11 33 5 24z" fill="${B}"/><circle cx="13" cy="22" r="1.7" fill="${SK}" stroke="none"/><path d="M22 17c2 4 2 10 0 14" stroke-width="1.6"/>`,
+coffee:`<path d="M34 20h3a4 4 0 0 1 0 8h-3"/><path d="M10 16h24v16a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8z" fill="${PK}"/><path d="M18 5c-2 2 2 4 0 6M25 5c-2 2 2 4 0 6" stroke-width="1.6"/>${face(22,27,.85)}`,
+tub:`<path d="M10 22V10a4 4 0 0 1 8 0"/><path d="M14 13h8"/><circle cx="27" cy="15" r="3" fill="#eef6fc"/><circle cx="34" cy="11" r="4" fill="#eef6fc"/><circle cx="39" cy="18" r="2.5" fill="#eef6fc"/><path d="M13 38l-2 4M35 38l2 4"/><path d="M5 22h38v4c0 8-6 12-12 12H17C11 38 5 34 5 26z" fill="${W}"/><path d="M4 22h40" stroke-width="3"/>${face(24,29,.9)}`,
+shampoo:`<path d="M21 12V7h9v3h3"/><rect x="19" y="12" width="10" height="6" fill="${W}"/><rect x="12" y="18" width="24" height="24" rx="6" fill="${P}"/><rect x="16" y="24" width="16" height="12" rx="3" fill="${W}"/>${face(24,29,.75)}`,
+facewash:`<path d="M15 6h18l-2 26H17z" fill="${G}"/><rect x="17" y="32" width="14" height="9" rx="2" fill="${W}"/><path d="M14 6h20" stroke-width="3"/>${face(24,17,.8)}`,
+toothbrush:`<g transform="rotate(35 24 24)"><rect x="21" y="18" width="6" height="28" rx="3" fill="${B}"/><rect x="20" y="3" width="8" height="17" rx="3" fill="${W}"/><rect x="14" y="4" width="6" height="14" rx="1" fill="${G}"/><path d="M14 8h6M14 11h6M14 14h6" stroke-width="1.4"/></g>`,
+toothpaste:`<g transform="rotate(-20 24 24)"><path d="M4 17h26c3 0 5 2 7 4h3v7h-3c-2 2-4 4-7 4H4z" fill="${W}"/><path d="M4 17v15M7.5 17v15" stroke-width="1.6"/><rect x="40" y="19" width="5" height="11" rx="1.5" fill="${R}"/>${face(21,24.5,.75)}</g>`,
+soap:`<circle cx="16" cy="12" r="4" fill="#eef6fc"/><circle cx="26" cy="9" r="3" fill="#eef6fc"/><circle cx="33" cy="15" r="2.5" fill="#eef6fc"/><rect x="7" y="20" width="34" height="20" rx="9" fill="${PK}"/>${face(24,29)}`,
+tp:`<path d="M30 14h8v26l-3-2-3 2-2-1z" fill="${W}"/><path d="M10 12v26c0 2 5 4 11 4s11-2 11-4V12" fill="${W}"/><ellipse cx="21" cy="12" rx="11" ry="4" fill="${W}"/><ellipse cx="21" cy="12" rx="4" ry="1.6" fill="${P}"/>${face(21,28,.85)}`,
+tissue:`<path d="M18 16c0-6 4-9 6-9s6 3 6 9" fill="${W}"/><rect x="7" y="16" width="34" height="24" rx="4" fill="${B}"/><rect x="16" y="14" width="16" height="4" rx="2" fill="${W}"/>${face(24,29)}`,
+razor:`<rect x="10" y="8" width="28" height="9" rx="3" fill="${B}"/><path d="M12 12.5h24" stroke-width="1.4"/><rect x="21" y="17" width="6" height="25" rx="3" fill="${P}"/>`,
+towel:`<rect x="8" y="27" width="32" height="12" rx="3" fill="${B}"/><rect x="10" y="17" width="28" height="11" rx="3" fill="${PK}"/><rect x="12" y="8" width="24" height="10" rx="3" fill="${Y}"/><path d="M12 33h24M14 22.5h20M16 13h16" stroke-width="1.4" stroke-dasharray="2 3"/>`,
+lotion:`<rect x="18" y="4" width="12" height="6" rx="2" fill="${P}"/><path d="M17 10h14l3 30a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2z" fill="#fde3c8"/>${face(24,26,.8)}`,
+cream:`<rect x="9" y="12" width="30" height="8" rx="3" fill="${PK}"/><rect x="11" y="20" width="26" height="20" rx="5" fill="${W}"/>${face(24,29,.85)}`,
+house:`<rect x="10" y="20" width="28" height="21" fill="${C}"/><path d="M5 22L24 7l19 15z" fill="${R}"/><rect x="20" y="29" width="8" height="12" fill="${PK}"/><rect x="13" y="25" width="5" height="5" fill="${B}"/><rect x="30" y="25" width="5" height="5" fill="${B}"/>`,
+trash:`<path d="M18 12c-6 4-10 12-10 20 0 6 6 10 16 10s16-4 16-10c0-8-4-16-10-20z" fill="#a99ad0"/><path d="M18 6l6 5 6-5"/><path d="M18 12h12" stroke-width="3"/>${face(24,29)}`,
+bulb:`<path d="M24 5a12 12 0 0 0-7 22c1 1 2 3 2 5h10c0-2 1-4 2-5a12 12 0 0 0-7-22z" fill="${Y}"/><rect x="19" y="32" width="10" height="5" rx="1" fill="#d8d3e8"/><rect x="20" y="37" width="8" height="4" rx="2" fill="#d8d3e8"/>${face(24,17,.8)}`,
+battery:`<rect x="19" y="6" width="10" height="6" rx="1" fill="#d8d3e8"/><rect x="10" y="12" width="28" height="30" rx="4" fill="${G}"/><path d="M26 16l-7 11h6l-3 10 8-13h-6z" fill="${Y}"/>`,
+broom:`<path d="M31 3l-8 21"/><path d="M16 22l12 5-4 15H8z" fill="${Y}"/><path d="M14 30l-3 10M18 31l-3 10M22 33l-2 8" stroke-width="1.4"/><path d="M16 22l12 5" stroke-width="3"/>`,
+sponge:`<rect x="7" y="14" width="34" height="9" rx="3" fill="${G}"/><rect x="7" y="22" width="34" height="18" rx="4" fill="${Y}"/><g fill="#e8b84a" stroke="none"><circle cx="12" cy="28" r="1.6"/><circle cx="13" cy="35" r="1.6"/><circle cx="37" cy="35" r="1.6"/></g>${face(25,30,.8)}`,
+box:`<path d="M6 16l18-8 18 8v20l-18 8-18-8z" fill="#f2c98b"/><path d="M6 16l18 8 18-8M24 24v20"/><path d="M15 12l18 8v6" stroke-width="1.6"/>`,
+medkit:`<path d="M18 12V8h12v4"/><rect x="6" y="12" width="36" height="28" rx="5" fill="${R}"/><path d="M24 19v14M17 26h14" stroke="${W}" stroke-width="4"/>`,
+pill:`<g transform="rotate(-40 24 24)"><path d="M24 15h8a9 9 0 0 1 0 18h-8z" fill="${W}"/><path d="M24 15h-8a9 9 0 0 0 0 18h8z" fill="${PK}"/></g>`,
+heart:`<path d="M24 41S7 31 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 13-17 23-17 23z" fill="${R}"/>${face(24,24,.9)}`,
+cart:`<path d="M4 8h6l5 22h22l4-16H13"/><path d="M13 14h28l-4 16H15z" fill="${Y}"/><circle cx="18" cy="38" r="3" fill="${W}"/><circle cx="33" cy="38" r="3" fill="${W}"/>`,
+chart:`<rect x="8" y="24" width="8" height="16" rx="2" fill="${PK}"/><rect x="20" y="14" width="8" height="26" rx="2" fill="${P}"/><rect x="32" y="8" width="8" height="32" rx="2" fill="${B}"/><path d="M5 42h38"/>`,
+gear:`<path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4" stroke-width="4"/><circle cx="24" cy="24" r="11" fill="${LP}"/><circle cx="24" cy="24" r="4" fill="${W}"/>`,
+bunny:`<path d="M17 20C13 12 14 3 18 3s5 9 4 17M31 20c4-8 3-17-1-17s-5 9-4 17" fill="${W}"/><path d="M18 8c-1 3 0 7 1 10M30 8c1 3 0 7-1 10" stroke="${PK}" stroke-width="2.4"/><ellipse cx="24" cy="30" rx="15" ry="13" fill="${W}"/>${face(24,30)}`,
+cat:`<path d="M10 22L9 7l10 7M38 22l1-15-10 7" fill="#c9b8e8"/><ellipse cx="24" cy="28" rx="16" ry="14" fill="#c9b8e8"/>${face(24,28)}<path d="M3 28h6M3 33l6-2M45 28h-6M45 33l-6-2" stroke-width="1.4"/>`,
+bear:`<circle cx="11" cy="14" r="6" fill="#d9a77c"/><circle cx="37" cy="14" r="6" fill="#d9a77c"/><circle cx="24" cy="27" r="16" fill="#d9a77c"/><ellipse cx="24" cy="32" rx="7" ry="5" fill="#f4dcc4"/>${face(24,27)}`,
+chick:`<path d="M22 11c-1-4 2-6 3-3M25 11c1-4 4-3 3 0"/><circle cx="24" cy="27" r="16" fill="${Y}"/>${face(24,25)}<path d="M20.5 29l3.5 4 3.5-4z" fill="${O}"/>`
+};
+const ICON_GROUPS=[["laundry",["detergent","softener","spray","powder","washer","basket"]],["kitchen",["pot","ketchup","soy","oil","ginger","garlic","onion","chili","rice","sack","salt","sugar","spice","egg","milk","bread","noodles","can","tomato","veg","fish","coffee"]],["bath",["tub","shampoo","facewash","toothbrush","toothpaste","soap","tp","tissue","razor","towel","lotion","cream"]],["other",["house","trash","bulb","battery","broom","sponge","box","medkit","pill","heart"]]];
+function icon(k,cls){return `<svg viewBox="0 0 48 48" class="${cls||"ic"}" aria-hidden="true"><g fill="none" stroke="${SK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||ICONS.box}</g></svg>`}
+
+const T={
+en:{greetM:"Good morning",greetA:"Good afternoon",greetE:"Good evening",needRestock:"{n} item(s) need restocking",allGood:"All stocked up ✨",
+all:"All",shared:"Shared",tracked:"Items tracked",low:"Running low",out:"Out of stock",toBuy:"To buy",attention:"Needs attention",addAll:"+ Add all to list",
+categories:"Categories",topUsed:"Most used (30 days)",seeAll:"See usage ›",noUsage:"No usage recorded yet. Tap − on an item when you use it.",yay:"Yay! Everything is well stocked.",
+home:"Home",stock:"Stock",usage:"Usage",grocery:"Grocery",search:"Search stock… e.g. garlic",allStatus:"All status",sOk:"Enough",sLow:"Low",sOut:"Empty",
+alertAt:"alert ≤ {n}",itemsN:"{n} items",needN:"{n} to restock",noItems:"No items found. Tap + to add one!",
+tipStock:"Tap − each time you use something — it is recorded in Usage. Tap an item to see details.",
+addGrocery:"Add to grocery list…",add:"Add",quick:"Quick suggestions",noSugg:"No low-stock suggestions right now 👍",myList:"My list",gCount:"{a} to buy · {b} ticked",
+restock:"✅ Bought → add to stock",clearTicked:"🧹 Clear ticked",share:"📤 Share list",gHint:"Tick items as you shop. \"Bought → add to stock\" adds the ticked quantities to your home stock.",
+homeStock:"at home: {n}",listEmpty:"Your list is empty. Add something above!",newItem:"New item",editItem:"Edit item",itemName:"Item name",category:"Category",owner:"Belongs to",
+newOwnerBtn:"+ New",amounts:"Quantity",inStock:"In stock",unit:"Unit",alertLe:"Alert at ≤",note:"Note (optional)",notePh:"e.g. brand, where it's kept",icon:"Icon",
+save:"Save",del:"Delete",confirmDel:"Delete \"{x}\"?",saved:"Saved! ✨",added:"{x} added",exists:"That item already exists 🙈",typeName:"Please type a name 🙏",
+settings:"Settings",language:"Language",buddy:"Choose your buddy",yourName:"Your name",owners:"Owners / family members",addOwner:"+ Add owner",newOwner:"New owner",editOwner:"Edit owner",
+ownerName:"Name",ownerPh:"e.g. Adam, Mum, Baby",colour:"Colour",cats:"Categories",addCat:"+ Add category",newCat:"New category",catName:"Category name",
+backup:"Backup & restore",backupHint:"Data is saved in this phone's browser. Use a backup file to move it to another device.",backupBtn:"⬇️ Backup file",restoreBtn:"⬆️ Restore file",
+danger:"Danger zone",reset:"♻️ Reset to sample data",resetConfirm:"Replace ALL your data with sample data?",
+p7:"7 days",p30:"30 days",p90:"90 days",uses:"Times used",itemsUsed:"Items used",topCat:"Top category",daily:"Usage trend",byCat:"By category",byItem:"By item",history:"History",
+usedX:"Used {n} {u}",addedX:"Added {n} {u}",undo:"Undo",perWeek:"{n}/week",daysLeft:"~{n} days left",noRate:"not enough data",lastUsed:"Last used",
+recordUse:"− Record use",addStock:"+ Add stock",used30:"Used (30 days)",avgW:"Avg per week",estLeft:"Estimated left",never:"never",days:"{n} days",edit:"Edit",toList:"🛒 Add to grocery list",
+toastLow:"😟 {x} is running low",toastOut:"😱 {x} is empty! Add it to the grocery list?",alreadyEmpty:"{x} is already empty",restocked:"🎉 Restocked {n} item(s)!",
+nothingTicked:"Tick the items you bought first ✅",cleared:"🧹 Cleared {n} item(s)",copied:"📋 List copied! Paste it in WhatsApp",listEmptyShare:"List is empty 🧺",groceryTitle:"🛒 Grocery list",
+backupSaved:"⬇️ Backup saved",restored:"✅ Data restored!",invalid:"⚠️ Not a valid backup file",resetDone:"♻️ Reset done",couldNotSave:"⚠️ Could not save in this browser",
+inList:"Already in your list 👍",addedN:"🛒 Added {n} item(s) to the grocery list",updatedQty:"➕ Updated {x} quantity",typeItem:"Type an item first 📝",undone:"Undone ↩️",
+ownerDel:"Delete owner \"{x}\"? Their items will move to Shared.",catDel:"Delete category \"{x}\"? Its items will move to Household.",
+cat_laundry:"Laundry",cat_kitchen:"Kitchen",cat_bath:"Bathroom & Care",cat_other:"Household",history30:"Recent records",noHistory:"No records in this period",
+dayTap:"{d}: used {n} time(s)",tapBar:"Tap a bar for details",builtIn:"built-in",amount:"Amount",moreN:"See {n} more ›",famShare:"Family sharing 👨‍👩‍👧",dbUrl:"Firebase database URL (one-time setup)",createFam:"✨ Create family",joinCode:"Or join with a family code",join:"Join",dbHelp:"Only ONE person needs to create the family. Others just open the invite link.",invite:"📤 Send invite link",syncNow:"🔄 Sync now",leave:"Leave",syncHint:"Changes sync automatically every few seconds while the app is open.",sOff:"Not shared — data is only on this phone.",sOn:"☁️ Shared · last sync {x}",sErr:"⚠️ Can't reach the cloud. Will retry.",needDb:"Paste the database URL first",famCreated:"🎉 Family created! Send the invite link to your husband.",joined:"🎉 Joined the family!",noFam:"Family code not found",leaveQ:"Stop sharing on this phone? (Data stays here.)",inviteMsg:"Join my Home Stock Buddy 🏡 — tap this link:",by:"by {x}"},
+ms:{greetM:"Selamat pagi",greetA:"Selamat petang",greetE:"Selamat malam",needRestock:"{n} barang perlu ditambah stok",allGood:"Semua stok mencukupi ✨",
+all:"Semua",shared:"Bersama",tracked:"Barang dipantau",low:"Hampir habis",out:"Habis stok",toBuy:"Perlu dibeli",attention:"Perlu perhatian",addAll:"+ Masukkan semua ke senarai",
+categories:"Kategori",topUsed:"Paling banyak diguna (30 hari)",seeAll:"Lihat penggunaan ›",noUsage:"Belum ada rekod penggunaan. Tekan − pada barang bila anda gunakannya.",yay:"Yeay! Semua stok mencukupi.",
+home:"Utama",stock:"Stok",usage:"Penggunaan",grocery:"Belian",search:"Cari stok… cth. bawang putih",allStatus:"Semua status",sOk:"Cukup",sLow:"Sikit",sOut:"Habis",
+alertAt:"amaran ≤ {n}",itemsN:"{n} barang",needN:"{n} perlu ditambah",noItems:"Tiada barang dijumpai. Tekan + untuk menambah!",
+tipStock:"Tekan − setiap kali anda guna barang — ia akan direkod dalam Penggunaan. Tekan barang untuk lihat butiran.",
+addGrocery:"Tambah ke senarai belian…",add:"Tambah",quick:"Cadangan pantas",noSugg:"Tiada cadangan stok rendah buat masa ini 👍",myList:"Senarai saya",gCount:"{a} perlu dibeli · {b} ditanda",
+restock:"✅ Dah beli → tambah ke stok",clearTicked:"🧹 Buang yang ditanda",share:"📤 Kongsi senarai",gHint:"Tandakan barang semasa membeli-belah. \"Dah beli → tambah ke stok\" akan menambah kuantiti yang ditanda ke stok rumah.",
+homeStock:"di rumah: {n}",listEmpty:"Senarai kosong. Tambah barang di atas!",newItem:"Barang baharu",editItem:"Sunting barang",itemName:"Nama barang",category:"Kategori",owner:"Milik siapa",
+newOwnerBtn:"+ Baharu",amounts:"Kuantiti",inStock:"Dalam stok",unit:"Unit",alertLe:"Amaran ≤",note:"Nota (pilihan)",notePh:"cth. jenama, tempat simpan",icon:"Ikon",
+save:"Simpan",del:"Padam",confirmDel:"Padam \"{x}\"?",saved:"Disimpan! ✨",added:"{x} ditambah",exists:"Barang itu sudah ada 🙈",typeName:"Sila taip nama 🙏",
+settings:"Tetapan",language:"Bahasa",buddy:"Pilih kawan anda",yourName:"Nama anda",owners:"Pemilik / ahli keluarga",addOwner:"+ Tambah pemilik",newOwner:"Pemilik baharu",editOwner:"Sunting pemilik",
+ownerName:"Nama",ownerPh:"cth. Adam, Mak, Baby",colour:"Warna",cats:"Kategori",addCat:"+ Tambah kategori",newCat:"Kategori baharu",catName:"Nama kategori",
+backup:"Sandaran & pulih",backupHint:"Data disimpan dalam pelayar telefon ini. Gunakan fail sandaran untuk memindahkannya ke peranti lain.",backupBtn:"⬇️ Fail sandaran",restoreBtn:"⬆️ Pulihkan fail",
+danger:"Zon bahaya",reset:"♻️ Set semula ke data contoh",resetConfirm:"Gantikan SEMUA data anda dengan data contoh?",
+p7:"7 hari",p30:"30 hari",p90:"90 hari",uses:"Kali diguna",itemsUsed:"Barang diguna",topCat:"Kategori utama",daily:"Trend penggunaan",byCat:"Ikut kategori",byItem:"Ikut barang",history:"Sejarah",
+usedX:"Guna {n} {u}",addedX:"Tambah {n} {u}",undo:"Batal",perWeek:"{n}/minggu",daysLeft:"~{n} hari lagi",noRate:"data belum cukup",lastUsed:"Terakhir guna",
+recordUse:"− Rekod guna",addStock:"+ Tambah stok",used30:"Diguna (30 hari)",avgW:"Purata seminggu",estLeft:"Anggaran baki",never:"belum pernah",days:"{n} hari",edit:"Sunting",toList:"🛒 Masuk senarai belian",
+toastLow:"😟 {x} hampir habis",toastOut:"😱 {x} sudah habis! Masukkan ke senarai belian?",alreadyEmpty:"{x} sudah habis",restocked:"🎉 {n} barang ditambah ke stok!",
+nothingTicked:"Tandakan barang yang dibeli dahulu ✅",cleared:"🧹 {n} barang dibuang",copied:"📋 Senarai disalin! Tampal dalam WhatsApp",listEmptyShare:"Senarai kosong 🧺",groceryTitle:"🛒 Senarai belian",
+backupSaved:"⬇️ Sandaran disimpan",restored:"✅ Data dipulihkan!",invalid:"⚠️ Bukan fail sandaran yang sah",resetDone:"♻️ Set semula selesai",couldNotSave:"⚠️ Tidak dapat menyimpan dalam pelayar ini",
+inList:"Sudah ada dalam senarai 👍",addedN:"🛒 {n} barang dimasukkan ke senarai belian",updatedQty:"➕ Kuantiti {x} dikemas kini",typeItem:"Taip nama barang dahulu 📝",undone:"Dibatalkan ↩️",
+ownerDel:"Padam pemilik \"{x}\"? Barangnya akan dipindahkan ke Bersama.",catDel:"Padam kategori \"{x}\"? Barangnya akan dipindahkan ke Barangan Rumah.",
+cat_laundry:"Dobi",cat_kitchen:"Dapur",cat_bath:"Bilik Mandi & Diri",cat_other:"Barangan Rumah",history30:"Rekod terkini",noHistory:"Tiada rekod dalam tempoh ini",
+dayTap:"{d}: diguna {n} kali",tapBar:"Tekan bar untuk butiran",builtIn:"asal",amount:"Jumlah",moreN:"Lihat {n} lagi ›",famShare:"Kongsi keluarga 👨‍👩‍👧",dbUrl:"URL pangkalan data Firebase (sekali sahaja)",createFam:"✨ Cipta keluarga",joinCode:"Atau sertai dengan kod keluarga",join:"Sertai",dbHelp:"Hanya SEORANG perlu cipta keluarga. Yang lain cuma buka pautan jemputan.",invite:"📤 Hantar pautan jemputan",syncNow:"🔄 Segerak sekarang",leave:"Keluar",syncHint:"Perubahan disegerakkan secara automatik setiap beberapa saat semasa aplikasi dibuka.",sOff:"Belum dikongsi — data hanya dalam telefon ini.",sOn:"☁️ Dikongsi · segerak terakhir {x}",sErr:"⚠️ Tidak dapat capai awan. Akan cuba lagi.",needDb:"Tampal URL pangkalan data dahulu",famCreated:"🎉 Keluarga dicipta! Hantar pautan jemputan kepada suami.",joined:"🎉 Berjaya sertai keluarga!",noFam:"Kod keluarga tidak dijumpai",leaveQ:"Berhenti berkongsi di telefon ini? (Data kekal di sini.)",inviteMsg:"Jom guna Home Stock Buddy 🏡 bersama — tekan pautan ini:",by:"oleh {x}"}
+};
+const SAMPLE=[
+["detergent","Detergent","Sabun basuh","detergent","laundry",1,"bottle",1,"shared",0.5],
+["softener","Softener","Pelembut fabrik","softener","laundry",2,"bottle",1,"shared",0.4],
+["stain","Stain remover","Penanggal kotoran","spray","laundry",0,"bottle",1,"shared",0.2],
+["ketchup","Ketchup","Sos tomato","ketchup","kitchen",1,"bottle",1,"shared",0.4],
+["ginger","Ginger","Halia","ginger","kitchen",3,"pcs",1,"shared",1],
+["garlic","Garlic","Bawang putih","garlic","kitchen",2,"pcs",3,"shared",2],
+["onion","Onion","Bawang merah","onion","kitchen",6,"pcs",3,"shared",3],
+["rice","Rice","Beras","sack","kitchen",5,"kg",2,"shared",1.5],
+["oil","Cooking oil","Minyak masak","oil","kitchen",1,"bottle",1,"shared",0.5],
+["salt","Salt","Garam","salt","kitchen",1,"pack",1,"shared",0.25],
+["soy","Soy sauce","Kicap","soy","kitchen",2,"bottle",1,"shared",0.5],
+["eggs","Eggs","Telur","egg","kitchen",10,"pcs",6,"shared",7],
+["chili","Chili","Cili","chili","kitchen",8,"pcs",4,"shared",3],
+["shampoo","Shampoo","Syampu","shampoo","bath",1,"bottle",1,"o1",0.3],
+["facewash","Facial wash","Pencuci muka","facewash","bath",1,"tube",1,"o1",0.25],
+["toothbrush","Toothbrush","Berus gigi","toothbrush","bath",4,"pcs",2,"o2",0.1],
+["toothpaste","Toothpaste","Ubat gigi","toothpaste","bath",0,"tube",1,"shared",0.5],
+["bodywash","Body wash","Sabun mandi","soap","bath",2,"bottle",1,"shared",0.5],
+["tp","Toilet paper","Tisu tandas","tp","other",8,"roll",4,"shared",3],
+["trash","Trash bags","Beg sampah","trash","other",1,"pack",1,"shared",0.3],
+["bread","Bread","Roti","bread","kitchen",0,"pack",1,"shared",0]
+];
+const SNAME={};SAMPLE.forEach(s=>SNAME[s[0]]={en:s[1],ms:s[2]});
+
+(function(){"use strict";
+const KEY="homeStockBuddy_v2",KEY1="homeStockBuddy_v1",DAY=864e5;
+const OCOL=["#9575cd","#f27a8a","#5bb8d8","#f2a65a","#4fb58a","#e58fc0","#7a8be0","#c99a7a"];
+const CCOL=["#dceefc","#fff3cf","#dcf5ec","#ece6fb","#fde3ea","#ffe8d4","#e3f4fb"];
+const MASC=["bunny","cat","bear","chick"];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=(v,d)=>{const n=parseFloat(v);return isFinite(n)&&n>=0?Math.round(n*100)/100:d};
+const fmt=n=>String(Math.round(n*100)/100);
+let S;
+function t(k,v){let s=(T[S.lang]&&T[S.lang][k])||T.en[k]||k;if(v)Object.keys(v).forEach(x=>{s=s.split("{"+x+"}").join(v[x])});return s}
+function defCats(){return[{id:"laundry",k:"laundry",icon:"washer",color:CCOL[0]},{id:"kitchen",k:"kitchen",icon:"pot",color:CCOL[1]},{id:"bath",k:"bath",icon:"tub",color:CCOL[2]},{id:"other",k:"other",icon:"house",color:CCOL[3]}]}
+function sample(lang){
+  const now=Date.now(),created=now-45*DAY;let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  const items=SAMPLE.map(s=>({id:uid(),k:s[0],name:s[1],icon:s[3],cat:s[4],qty:s[5],unit:s[6],min:s[7],owner:s[8],note:"",created}));
+  const logs=[];
+  SAMPLE.forEach((s,i)=>{const n=Math.round(s[9]*4);for(let j=0;j<n;j++){const ts=now-Math.floor(((j+rnd())/Math.max(n,1))*28*DAY)-Math.floor(rnd()*6)*3600e3;
+    const it=items[i];logs.push({id:uid(),t:ts,itemId:it.id,type:"use",qty:1,snap:{name:it.name,k:it.k,icon:it.icon,cat:it.cat,owner:it.owner,unit:it.unit}})}});
+  items.filter(i=>i.qty>0&&rnd()>.5).forEach(it=>logs.push({id:uid(),t:now-Math.floor(rnd()*20)*DAY,itemId:it.id,type:"add",qty:2,snap:{name:it.name,k:it.k,icon:it.icon,cat:it.cat,owner:it.owner,unit:it.unit}}));
+  logs.sort((a,b)=>b.t-a.t);
+  const tp=items.find(i=>i.k==="toothpaste"),br=items.find(i=>i.k==="bread");
+  return{v:2,lang:lang||"en",mascot:"bunny",user:"",of:"all",
+    owners:[{id:"o1",name:"Afifah",color:OCOL[1]},{id:"o2",name:"Adik",color:OCOL[2]}],
+    cats:defCats(),items,logs,
+    grocery:[{id:uid(),name:tp.name,qty:2,done:false,itemId:tp.id,owner:"shared"},{id:uid(),name:br.name,qty:1,done:false,itemId:br.id,owner:"shared"}]};
+}
+const EMAP={"🧴":"detergent","🌸":"softener","🫧":"spray","🍅":"ketchup","🫚":"ginger","🧄":"garlic","🧅":"onion","🍚":"sack","🛢️":"oil","🧂":"salt","🫙":"soy","🥚":"egg","🪥":"toothbrush","🦷":"toothpaste","🧼":"soap","🧻":"tp","🗑️":"trash","🌶️":"chili","🥛":"milk","☕":"coffee","🍜":"noodles","🥫":"can","🍯":"sugar","🧺":"basket","👕":"basket","🧦":"basket","🧽":"sponge","🪣":"powder","🍳":"pot","🪒":"razor","💆":"lotion","🩹":"medkit","💡":"bulb","🔋":"battery","🧹":"broom","🪳":"spray","🕯️":"bulb","📦":"box"};
+function migrate(o){
+  const cats=defCats(),now=Date.now();
+  const items=(o.items||[]).filter(i=>i&&i.name).map(i=>{const cat=cats.some(c=>c.id===i.cat)?i.cat:"other";let ic=EMAP[i.emoji]||cats.find(c=>c.id===cat).icon;if(i.emoji==="🧴"&&cat==="bath")ic="shampoo";
+    return{id:i.id||uid(),name:String(i.name),icon:ic,cat,qty:num(i.qty,0),unit:i.unit||"pcs",min:num(i.min,0),owner:"shared",note:i.note||"",created:now}});
+  const mm={"🐰":"bunny","🐱":"cat","🐻":"bear","🐥":"chick"};
+  return{v:2,lang:"en",mascot:mm[o.mascot]||"bunny",user:o.user||"",of:"all",owners:[],cats,items,logs:[],
+    grocery:(o.grocery||[]).map(g=>({id:g.id||uid(),name:g.name,qty:g.qty||1,done:!!g.done,itemId:g.itemId||null,owner:"shared"}))};
+}
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===2&&Array.isArray(s.items))return s}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem(KEY1));if(o&&Array.isArray(o.items))return migrate(o)}catch(e){}
+  const l=(navigator.language||"").toLowerCase().startsWith("ms")?"ms":"en";return sample(l);
+}
+S=load();
+function normalize(){
+  ["owners","cats","items","logs","grocery"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+  if(!S.cats.length)S.cats=defCats();if(!S.cats.some(c=>c.id==="other"))S.cats.push(defCats()[3]);
+  if(S.lang!=="ms")S.lang="en";if(MASC.indexOf(S.mascot)<0)S.mascot="bunny";
+  if(S.of!=="all"&&S.of!=="shared"&&!S.owners.some(o=>o.id===S.of))S.of="all";
+}
+normalize();
+const COLS=["items","grocery","owners","cats","logs"];let snap={};
+function recKey(r){const c=Object.assign({},r);delete c.u;return JSON.stringify(c)}
+function takeSnap(){snap={};COLS.forEach(k=>S[k].forEach(r=>snap[k+":"+r.id]=recKey(r)))}
+function stamp(){const now=Date.now(),seen={};S.del=S.del||{};
+  COLS.forEach(k=>S[k].forEach(r=>{const key=k+":"+r.id;seen[key]=1;if(snap[key]!==recKey(r))r.u=now;else if(r.u==null)r.u=0}));
+  Object.keys(snap).forEach(key=>{if(!seen[key])S.del[key]=now});takeSnap()}
+function save(){stamp();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast(t("couldNotSave"))}if(S.sync)schedulePush()}
+/* ---- family sync (Firebase Realtime Database REST) ---- */
+let pushT=null,busy=false,lastSync=0,syncErr=false;
+const famUrl=()=>S.sync.db.replace(/\/+$/,"")+"/households/"+S.sync.code+".json";
+function shared(){const o={del:S.del||{}};COLS.forEach(k=>o[k]=S[k]);return o}
+function mergeInto(r){if(!r)return;const del=Object.assign({},S.del||{});Object.keys(r.del||{}).forEach(k=>{del[k]=Math.max(del[k]||0,r.del[k])});
+  COLS.forEach(k=>{const m={};(S[k]||[]).forEach(x=>m[x.id]=x);(Array.isArray(r[k])?r[k]:Object.values(r[k]||{})).forEach(x=>{if(!x||!x.id)return;const l=m[x.id];if(!l||(x.u||0)>(l.u||0))m[x.id]=x});
+    let a=Object.values(m).filter(x=>!(del[k+":"+x.id]>=(x.u||0)));if(k==="logs")a.sort((p,q)=>q.t-p.t).splice(3000);S[k]=a});
+  S.del=del;normalize();takeSnap()}
+async function syncNow(silent){if(!S.sync||busy)return;busy=true;
+  try{const res=await fetch(famUrl(),{cache:"no-store"});if(!res.ok)throw 0;const r=await res.json();const before=JSON.stringify(shared());
+    mergeInto(r);localStorage.setItem(KEY,JSON.stringify(S));
+    if(JSON.stringify(shared())!==JSON.stringify(Object.assign({del:{}},r||{}))){const p=await fetch(famUrl(),{method:"PUT",body:JSON.stringify(shared())});if(!p.ok)throw 0}
+    lastSync=Date.now();syncErr=false;if(JSON.stringify(shared())!==before)renderAll()}
+  catch(e){syncErr=true;if(!silent)toast(t("sErr"))}
+  busy=false;renderSyncStatus()}
+function schedulePush(){clearTimeout(pushT);pushT=setTimeout(()=>syncNow(true),1200)}
+setInterval(()=>{if(S.sync&&!document.hidden)syncNow(true)},8000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.sync)syncNow(true)});
+function renderSyncStatus(){const st=$("syncStatus");if(!st)return;$("syncOff").style.display=S.sync?"none":"block";$("syncOn").style.display=S.sync?"block":"none";
+  st.textContent=!S.sync?t("sOff"):syncErr?t("sErr"):t("sOn",{x:lastSync?new Date(lastSync).toLocaleTimeString(loc(),{hour:"2-digit",minute:"2-digit"}):"…"});
+  if(S.sync)$("famCode").textContent=S.sync.code;if(S.syncDb&&!$("dbUrl").value)$("dbUrl").value=S.syncDb}
+function cleanDb(v){v=(v||"").trim();if(!/^https?:\/\/[^\s\/]+/.test(v))return"";return v.replace(/\/+$/,"").replace(/\.json$/,"")}
+async function joinFam(db,code,quiet){code=(code||"").trim().toUpperCase();S.syncDb=db;
+  try{const r=await (await fetch(db+"/households/"+code+".json",{cache:"no-store"})).json();if(!r){toast(t("noFam"));return}
+    COLS.forEach(k=>S[k]=[]);S.del={};snap={};S.sync={db,code};mergeInto(r);S.of="all";localStorage.setItem(KEY,JSON.stringify(S));lastSync=Date.now();renderAll();renderSyncStatus();toast(t("joined"))}
+  catch(e){toast(t("sErr"))}}
+
+/* helpers */
+const nm=i=>i?(i.k&&SNAME[i.k]?SNAME[i.k][S.lang]:i.name):"";
+const catOf=id=>S.cats.find(c=>c.id===id)||S.cats.find(c=>c.id==="other");
+const catName=c=>c?(c.k?t("cat_"+c.k):c.name):"";
+const ownerList=()=>[{id:"shared",color:"#9575cd"}].concat(S.owners);
+const ownerOf=id=>id==="shared"?{id:"shared",color:"#9575cd"}:(S.owners.find(o=>o.id===id)||{id:"shared",color:"#9575cd"});
+const oName=id=>{const o=ownerOf(id);return o.id==="shared"?t("shared"):o.name};
+function av(id,cls){const o=ownerOf(id);if(o.id==="shared")return `<span class="av sh ${cls||""}" style="background:#fff">${icon("house")}</span>`;
+  return `<span class="av ${cls||""}" style="background:${o.color}">${esc((o.name||"?").trim().charAt(0).toUpperCase())}</span>`}
+function status(i){return i.qty<=0?"out":(i.qty<=i.min?"low":"ok")}
+const ST={ok:"p-ok",low:"p-low",out:"p-out"},STL={ok:"sOk",low:"sLow",out:"sOut"};
+const ownOk=o=>S.of==="all"||o===S.of;
+const vItems=()=>S.items.filter(i=>ownOk(i.owner));
+const itemById=id=>S.items.find(i=>i.id===id);
+function logInfo(l){const it=itemById(l.itemId);return it?{name:nm(it),icon:it.icon,cat:it.cat,owner:it.owner,unit:it.unit,it}:{name:l.snap.k&&SNAME[l.snap.k]?SNAME[l.snap.k][S.lang]:l.snap.name,icon:l.snap.icon,cat:l.snap.cat,owner:l.snap.owner,unit:l.snap.unit,it:null}}
+const loc=()=>S.lang==="ms"?"ms-MY":"en-GB";
+const dstr=ts=>new Date(ts).toLocaleDateString(loc(),{day:"numeric",month:"short"});
+const dtstr=ts=>new Date(ts).toLocaleString(loc(),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+function rate(it){const now=Date.now(),span=Math.max(7,Math.min(30,(now-(it.created||now))/DAY));
+  const used=S.logs.filter(l=>l.itemId===it.id&&l.type==="use"&&l.t>=now-30*DAY).reduce((a,l)=>a+l.qty,0);return{used,perDay:used/span}}
+function leftTxt(it){const r=rate(it);if(it.qty<=0)return t("days",{n:0});if(!r.perDay)return t("noRate");return t("daysLeft",{n:Math.max(1,Math.round(it.qty/r.perDay))})}
+let toastT;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("show"),2000)}
+function fx(el,ch){if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="float";d.textContent=ch;d.style.left=(r.left+r.width/2-10)+"px";d.style.top=(r.top-10)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),900)}
+
+/* language */
+function applyLang(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  document.querySelectorAll("#langSw button,#setLang button").forEach(b=>b.classList.toggle("on",b.dataset.l===S.lang));
+  document.querySelectorAll("#periodSeg button").forEach(b=>b.textContent=t("p"+b.dataset.p));
+}
+function setLang(l){S.lang=l;save();applyLang();renderAll();if($("setModal").classList.contains("show"))renderSettings()}
+document.querySelectorAll("#langSw button,#setLang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+
+/* static icons */
+$("btnSettings").innerHTML=icon("gear");$("searchIc").innerHTML=icon("box");
+document.querySelectorAll("[data-ic]").forEach(e=>e.innerHTML=icon(e.dataset.ic));
+
+/* nav */
+let page="home";
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+function go(p){page=p;document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id==="page-"+p));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.page===p));
+  $("fab").style.display=(p==="home"||p==="stock")?"block":"none";window.scrollTo(0,0);render()}
+
+/* header */
+function renderHeader(){
+  $("mascot").innerHTML=icon(S.mascot);
+  const it=vItems(),need=it.filter(i=>status(i)!=="ok").length,h=new Date().getHours();
+  $("greet").textContent=`${t(h<12?"greetM":h<19?"greetA":"greetE")}${S.user?", "+S.user:""}! ${need?t("needRestock",{n:need}):t("allGood")}`;
+  $("ownerBar").innerHTML=`<button class="och txt ${S.of==="all"?"on":""}" data-o="all" type="button">👥 ${t("all")}</button>`+
+    ownerList().map(o=>`<button class="och ${S.of===o.id?"on":""}" data-o="${o.id}" type="button">${av(o.id)}${esc(oName(o.id))}</button>`).join("")+
+    `<button class="och txt" data-o="+" type="button" aria-label="${t("addOwner")}">＋</button>`;
+  const tb=S.grocery.filter(g=>!g.done&&ownOk(gOwner(g))).length,nb=$("navBadge");nb.style.display=tb?"block":"none";nb.textContent=tb;
+}
+$("ownerBar").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(!b)return;if(b.dataset.o==="+"){openOwner(null);return}S.of=b.dataset.o;save();renderAll()});
+
+/* item row */
+function row(i){const st=status(i),c=catOf(i.cat);
+  return `<div class="item ${st==="ok"?"":st}" data-id="${i.id}"><div class="tile" style="background:${c.color}" data-act="open">${icon(i.icon)}</div>
+  <div class="info" data-act="open"><div class="name">${esc(nm(i))}</div><div class="meta"><span class="pill ${ST[st]}">${t(STL[st])}</span><span class="own">${av(i.owner)}${esc(oName(i.owner))}</span><span>${t("alertAt",{n:fmt(i.min)})}</span></div></div>
+  <div class="qty"><button class="qb m" data-act="dec" type="button" aria-label="−">−</button><div class="qn"><span>${fmt(i.qty)}</span><small>${esc(i.unit)}</small></div><button class="qb p" data-act="inc" type="button" aria-label="+">+</button></div></div>`}
+function emptyBox(ic,msg){return `<div class="card empty"><div class="ei">${icon(ic)}</div>${msg}</div>`}
+
+/* pages */
+let fCat="all",fSt="all",uCat="all",period=30;
+function stat(ic,n,l){return `<div class="stat"><div class="t">${icon(ic)}</div><div style="min-width:0"><b>${n}</b><span>${l}</span></div></div>`}
+function renderHome(){
+  const it=vItems(),low=it.filter(i=>status(i)==="low"),out=it.filter(i=>status(i)==="out");
+  const tb=S.grocery.filter(g=>!g.done&&ownOk(gOwner(g))).length;
+  $("homeStats").innerHTML=stat("box",it.length,t("tracked"))+stat("battery",low.length,t("low"))+stat("trash",out.length,t("out"))+stat("cart",tb,t("toBuy"));
+  const att=out.concat(low);$("attention").innerHTML=att.length?att.slice(0,4).map(row).join("")+(att.length>4?`<button class="btn ghost sm" type="button" id="moreAtt" style="width:100%">${t("moreN",{n:att.length-4})}</button>`:""):emptyBox("heart",t("yay"));
+  $("addAllLow").style.display=att.length?"inline":"none";
+  $("catCards").innerHTML=S.cats.map(c=>{const ci=it.filter(i=>i.cat===c.id),ok=ci.filter(i=>status(i)==="ok").length,pct=ci.length?Math.round(ok/ci.length*100):100;
+    return `<button class="ccard" data-cat="${c.id}" type="button"><div class="row"><div class="tile" style="background:${c.color}">${icon(c.icon)}</div><div><b>${esc(catName(c))}</b><br><small>${t("itemsN",{n:ci.length})}</small></div></div>
+    <small>${t("needN",{n:ci.length-ok})}</small><div class="bar g"><div style="width:${pct}%"></div></div></button>`}).join("");
+  const agg=aggItems(30,"all").slice(0,4);
+  $("topUsed").innerHTML=agg.length?agg.map(urow).join(""):`<div class="empty" style="padding:8px">${t("noUsage")}</div>`;
+}
+function renderStock(){
+  $("catChips").innerHTML=`<button class="chip ${fCat==="all"?"on":""}" data-cat="all" type="button">🌈 ${t("all")}</button>`+S.cats.map(c=>`<button class="chip ${fCat===c.id?"on":""}" data-cat="${c.id}" type="button"><span class="ci">${icon(c.icon)}</span>${esc(catName(c))}</button>`).join("");
+  $("statusChips").innerHTML=[["all","allStatus"],["out","sOut"],["low","sLow"],["ok","sOk"]].map(([k,l])=>`<button class="chip ${fSt===k?"on":""}" data-st="${k}" type="button">${t(l)}</button>`).join("");
+  const q=$("q").value.trim().toLowerCase(),o={out:0,low:1,ok:2};
+  const list=vItems().filter(i=>(fCat==="all"||i.cat===fCat)&&(fSt==="all"||status(i)===fSt)&&(!q||nm(i).toLowerCase().includes(q)||(i.note||"").toLowerCase().includes(q)))
+    .sort((a,b)=>o[status(a)]-o[status(b)]||nm(a).localeCompare(nm(b)));
+  $("stockList").innerHTML=list.length?list.map(row).join(""):emptyBox("box",t("noItems"));
+}
+/* usage */
+function pLogs(days,cat){const from=Date.now()-days*DAY;return S.logs.filter(l=>{if(l.t<from)return false;const i=logInfo(l);return ownOk(i.owner)&&(cat==="all"||i.cat===cat)})}
+function aggItems(days,cat){const m={};pLogs(days,cat).filter(l=>l.type==="use").forEach(l=>{const i=logInfo(l);const k=l.itemId;(m[k]=m[k]||{info:i,id:k,qty:0,n:0});m[k].qty+=l.qty;m[k].n++});
+  const a=Object.values(m).sort((x,y)=>y.n-x.n||y.qty-x.qty);const mx=a.length?a[0].n:1;a.forEach(x=>x.pct=Math.round(x.n/mx*100));return a}
+function urow(x){const i=x.info,c=catOf(i.cat),it=i.it;
+  return `<div class="urow" ${it?`data-open="${it.id}"`:""}><div class="tile" style="background:${c.color}">${icon(i.icon)}</div><div class="mid"><div class="nm"><span>${esc(i.name)}</span><span>${t("usedX",{n:fmt(x.qty),u:esc(i.unit)})}</span></div>
+  <div class="sm"><span class="own">${av(i.owner)}${esc(oName(i.owner))}</span>${it?`<span>${t("perWeek",{n:fmt(rate(it).perDay*7)})}</span><span class="tag ${status(it)!=="ok"?"warn":""}">${leftTxt(it)}</span>`:""}</div><div class="bar"><div style="width:${x.pct}%"></div></div></div></div>`}
+function renderUsage(){
+  document.querySelectorAll("#periodSeg button").forEach(b=>b.classList.toggle("on",+b.dataset.p===period));
+  $("uCatChips").innerHTML=`<button class="chip ${uCat==="all"?"on":""}" data-cat="all" type="button">🌈 ${t("all")}</button>`+S.cats.map(c=>`<button class="chip ${uCat===c.id?"on":""}" data-cat="${c.id}" type="button"><span class="ci">${icon(c.icon)}</span>${esc(catName(c))}</button>`).join("");
+  const logs=pLogs(period,uCat),uses=logs.filter(l=>l.type==="use"),agg=aggItems(period,uCat);
+  const cc={};uses.forEach(l=>{const c=logInfo(l).cat;cc[c]=(cc[c]||0)+1});const cks=Object.keys(cc).sort((a,b)=>cc[b]-cc[a]);
+  $("uStats").innerHTML=`<div class="stat"><div class="t">${icon("chart")}</div><b>${uses.length}</b><span>${t("uses")}</span></div><div class="stat"><div class="t">${icon("box")}</div><b>${agg.length}</b><span>${t("itemsUsed")}</span></div><div class="stat"><div class="t">${icon(cks.length?catOf(cks[0]).icon:"heart")}</div><b>${cks.length?esc(catName(catOf(cks[0]))):"—"}</b><span>${t("topCat")}</span></div>`;
+  // bars
+  const now=new Date();now.setHours(0,0,0,0);const t0=now.getTime()+DAY;const step=period===90?7:1,nb=Math.ceil(period/step);const bk=[];
+  for(let i=nb-1;i>=0;i--){const end=t0-i*step*DAY,start=end-step*DAY;bk.push({start,end,n:0})}
+  uses.forEach(l=>{for(const b of bk){if(l.t>=b.start&&l.t<b.end){b.n++;break}}});const mx=Math.max(1,...bk.map(b=>b.n));
+  $("bars").innerHTML=bk.map((b,i)=>`<button type="button" data-b="${i}" class="${i===bk.length-1?"today":""}" aria-label="${dstr(b.start)} ${b.n}"><i class="${b.n?"":"z"}" style="height:${Math.max(3,b.n/mx*100)}%"></i></button>`).join("");
+  $("bars").dataset.bk=JSON.stringify(bk.map(b=>[b.start,b.end-DAY,b.n]));
+  $("blabels").innerHTML=`<span>${dstr(bk[0].start)}</span><span>${dstr(bk[Math.floor(bk.length/2)].start)}</span><span>${dstr(bk[bk.length-1].end-DAY)}</span>`;
+  $("chartHint").textContent=t("tapBar");
+  $("byCat").innerHTML=cks.length?cks.map(k=>{const c=catOf(k);return `<div class="urow"><div class="tile" style="background:${c.color}">${icon(c.icon)}</div><div class="mid"><div class="nm"><span>${esc(catName(c))}</span><span>${cc[k]}× · ${Math.round(cc[k]/uses.length*100)}%</span></div><div class="bar"><div style="width:${Math.round(cc[k]/cc[cks[0]]*100)}%"></div></div></div></div>`}).join(""):`<div class="empty" style="padding:8px">${t("noHistory")}</div>`;
+  $("byItem").innerHTML=agg.length?agg.map(urow).join(""):`<div class="empty" style="padding:8px">${t("noHistory")}</div>`;
+  const hs=logs.slice().sort((a,b)=>b.t-a.t).slice(0,40);
+  $("history").innerHTML=hs.length?hs.map(hrow).join(""):`<div class="empty" style="padding:8px">${t("noHistory")}</div>`;
+}
+function hrow(l){const i=logInfo(l),c=catOf(i.cat);return `<div class="hrow2"><div class="tile" style="background:${c.color}">${icon(i.icon)}</div><div class="mid">${esc(i.name)}<small>${dtstr(l.t)} · ${esc(oName(i.owner))}${l.by?" · "+t("by",{x:esc(l.by)}):""}</small></div><span class="hq ${l.type}">${l.type==="use"?"−":"+"}${fmt(l.qty)} ${esc(i.unit)}</span><button class="undo" type="button" data-undo="${l.id}">${t("undo")}</button></div>`}
+$("periodSeg").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b){period=+b.dataset.p;render()}});
+$("uCatChips").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){uCat=b.dataset.cat;render()}});
+$("bars").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;const d=JSON.parse($("bars").dataset.bk)[+b.dataset.b];
+  toast(t("dayTap",{d:period===90?dstr(d[0])+" – "+dstr(d[1]):dstr(d[0]),n:d[2]}))});
+function undo(id){const l=S.logs.find(x=>x.id===id);if(!l)return;const it=itemById(l.itemId);
+  if(it)it.qty=l.type==="use"?Math.round((it.qty+l.qty)*100)/100:Math.max(0,Math.round((it.qty-l.qty)*100)/100);
+  S.logs=S.logs.filter(x=>x.id!==id);save();renderAll();toast(t("undone"))}
+document.addEventListener("click",e=>{const u=e.target.closest("[data-undo]");if(u){undo(u.dataset.undo);return}
+  const o=e.target.closest("[data-open]");if(o)openDetail(o.dataset.open)});
+
+/* grocery */
+function gOwner(g){const it=g.itemId&&itemById(g.itemId);return it?it.owner:(g.owner||"shared")}
+function gName(g){const it=g.itemId&&itemById(g.itemId);return it?nm(it):g.name}
+function renderGrocery(){
+  $("stockNames").innerHTML=S.items.map(i=>`<option value="${esc(nm(i))}">`).join("");
+  const inL=new Set(S.grocery.filter(g=>!g.done).map(g=>g.itemId).filter(Boolean));
+  const sug=vItems().filter(i=>status(i)!=="ok"&&!inL.has(i.id));
+  $("suggest").innerHTML=sug.length?sug.map(i=>`<button class="sugg" data-sid="${i.id}" type="button"><span class="ci">${icon(i.icon)}</span>+ ${esc(nm(i))}</button>`).join(""):`<span class="hint">${t("noSugg")}</span>`;
+  const g=S.grocery.filter(x=>ownOk(gOwner(x))).sort((a,b)=>a.done-b.done);
+  $("gList").innerHTML=g.length?g.map(x=>{const it=x.itemId&&itemById(x.itemId),c=it?catOf(it.cat):null;
+    return `<div class="gitem ${x.done?"done":""}" data-gid="${x.id}"><button class="check" data-act="tick" type="button" aria-label="tick">${x.done?"✓":""}</button>${it?`<div class="tile" style="background:${c.color}">${icon(it.icon)}</div>`:""}
+    <div class="gname">${esc(gName(x))}<small><span class="own">${av(gOwner(x))}${esc(oName(gOwner(x)))}</span>${it?`<span>· ${t("homeStock",{n:fmt(it.qty)+" "+esc(it.unit)})}</span>`:""}</small></div>
+    <span class="gq">×${fmt(x.qty)}</span><button class="x" data-act="gdel" type="button" aria-label="remove">✕</button></div>`}).join(""):emptyBox("cart",t("listEmpty"));
+  const d=g.filter(x=>x.done).length;$("gCount").textContent=t("gCount",{a:g.length-d,b:d});
+}
+function findByName(n){n=(n||"").trim().toLowerCase();return S.items.find(i=>nm(i).toLowerCase()===n||i.name.toLowerCase()===n)}
+function addToList(name,qty,itemId,silent){name=(name||"").trim();if(!name&&!itemId)return false;
+  const it=itemId?itemById(itemId):findByName(name);
+  const ex=S.grocery.find(g=>!g.done&&(it?g.itemId===it.id:g.name.toLowerCase()===name.toLowerCase()));
+  if(ex){if(!silent)ex.qty+=qty;return false}
+  S.grocery.push({id:uid(),name:it?nm(it):name,qty,done:false,itemId:it?it.id:null,owner:it?it.owner:(S.of==="all"?"shared":S.of)});return true}
+const needQty=i=>Math.max(1,Math.ceil(i.min-i.qty+1));
+$("gForm").addEventListener("submit",e=>{e.preventDefault();const n=$("gName").value.trim();if(!n){toast(t("typeItem"));return}
+  const q=Math.max(1,Math.round(num($("gQty").value,1)||1)),a=addToList(n,q);save();$("gName").value="";$("gQty").value=1;renderAll();toast(a?t("added",{x:n}):t("updatedQty",{x:n}))});
+$("suggest").addEventListener("click",e=>{const b=e.target.closest("[data-sid]");if(!b)return;const i=itemById(b.dataset.sid);addToList("",needQty(i),i.id);save();renderAll();toast(t("added",{x:nm(i)}))});
+$("gList").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const g=S.grocery.find(x=>x.id===b.closest(".gitem").dataset.gid);if(!g)return;
+  if(b.dataset.act==="tick"){g.done=!g.done;if(g.done)fx(b,"✨")}else S.grocery=S.grocery.filter(x=>x!==g);save();renderAll()});
+$("btnClearDone").addEventListener("click",()=>{const d=S.grocery.filter(g=>g.done&&ownOk(gOwner(g)));if(!d.length){toast(t("nothingTicked"));return}S.grocery=S.grocery.filter(g=>d.indexOf(g)<0);save();renderAll();toast(t("cleared",{n:d.length}))});
+$("btnRestock").addEventListener("click",()=>{const d=S.grocery.filter(g=>g.done&&ownOk(gOwner(g)));if(!d.length){toast(t("nothingTicked"));return}
+  d.forEach(g=>{let it=g.itemId?itemById(g.itemId):findByName(g.name);
+    if(!it){it={id:uid(),name:g.name,icon:"box",cat:"other",qty:0,unit:"pcs",min:1,owner:g.owner||"shared",note:"",created:Date.now()};S.items.push(it)}
+    it.qty=Math.round((it.qty+g.qty)*100)/100;addLog(it,"add",g.qty)});
+  S.grocery=S.grocery.filter(g=>d.indexOf(g)<0);save();renderAll();toast(t("restocked",{n:d.length}))});
+$("btnShare").addEventListener("click",async()=>{const g=S.grocery.filter(x=>!x.done&&ownOk(gOwner(x)));if(!g.length){toast(t("listEmptyShare"));return}
+  const txt=t("groceryTitle")+"\n"+g.map(x=>`• ${gName(x)} ×${fmt(x.qty)}${gOwner(x)!=="shared"?" ("+oName(gOwner(x))+")":""}`).join("\n");
+  try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(txt);toast(t("copied"))}catch(e){window.prompt("",txt)}});
+
+/* qty + logs */
+function addLog(it,type,qty){S.logs.unshift({id:uid(),t:Date.now(),itemId:it.id,type,qty,by:S.user||"",snap:{name:nm(it),k:it.k,icon:it.icon,cat:it.cat,owner:it.owner,unit:it.unit}});if(S.logs.length>3000)S.logs.length=3000}
+function changeQty(id,delta,el){const i=itemById(id);if(!i)return;
+  if(delta<0){if(i.qty<=0){toast(t("alreadyEmpty",{x:nm(i)}));return}const used=Math.min(i.qty,-delta);const b=status(i);i.qty=Math.round((i.qty-used)*100)/100;addLog(i,"use",Math.round(used*100)/100);
+    const a=status(i);if(a==="out"&&b!=="out")toast(t("toastOut",{x:nm(i)}));else if(a==="low"&&b==="ok")toast(t("toastLow",{x:nm(i)}));fx(el,"💨")}
+  else{i.qty=Math.round((i.qty+delta)*100)/100;addLog(i,"add",delta);fx(el,"💖")}
+  save();renderAll();const n=document.querySelector(`.item[data-id="${id}"] .qn span`);if(n)n.classList.add("pop")}
+function itemClick(e){const b=e.target.closest("[data-act]");if(!b)return;const r=b.closest(".item");if(!r)return;const id=r.dataset.id;
+  if(b.dataset.act==="inc")changeQty(id,1,b);else if(b.dataset.act==="dec")changeQty(id,-1,b);else if(b.dataset.act==="open")openDetail(id)}
+$("attention").addEventListener("click",e=>{if(e.target.closest("#moreAtt")){fCat="all";fSt="all";go("stock");return}itemClick(e)});$("stockList").addEventListener("click",itemClick);
+$("catCards").addEventListener("click",e=>{const c=e.target.closest("[data-cat]");if(c){fCat=c.dataset.cat;fSt="all";go("stock")}});
+$("catChips").addEventListener("click",e=>{const c=e.target.closest("[data-cat]");if(c){fCat=c.dataset.cat;render()}});
+$("statusChips").addEventListener("click",e=>{const c=e.target.closest("[data-st]");if(c){fSt=c.dataset.st;render()}});
+$("q").addEventListener("input",render);
+$("goUsage").addEventListener("click",()=>go("usage"));
+$("addAllLow").addEventListener("click",()=>{let n=0;vItems().filter(i=>status(i)!=="ok").forEach(i=>{if(addToList("",needQty(i),i.id,true))n++});save();renderAll();toast(n?t("addedN",{n}):t("inList"))});
+
+/* detail */
+let dId=null;
+function openDetail(id){dId=id;renderDetail();show("detailModal")}
+function renderDetail(){const i=itemById(dId);if(!i){hide("detailModal");return}const c=catOf(i.cat),st=status(i),r=rate(i);
+  const last=S.logs.find(l=>l.itemId===i.id&&l.type==="use");const hs=S.logs.filter(l=>l.itemId===i.id).slice(0,8);
+  $("dTitle").textContent=nm(i);
+  $("dBody").innerHTML=`<div class="dhead"><div class="tile" style="background:${c.color}">${icon(i.icon)}</div><div style="min-width:0"><h4>${esc(nm(i))}</h4>
+  <div class="meta"><span class="pill ${ST[st]}">${t(STL[st])}</span><span class="tag">${esc(catName(c))}</span><span class="own">${av(i.owner)}${esc(oName(i.owner))}</span></div>${i.note?`<div class="hint">${esc(i.note)}</div>`:""}</div></div>
+  <div class="dqty"><button class="qb m" type="button" data-d="dec">−</button><div class="qn">${fmt(i.qty)}<small>${esc(i.unit)} · ${t("alertAt",{n:fmt(i.min)})}</small></div><button class="qb p" type="button" data-d="inc">+</button></div>
+  <div class="drec"><input class="in" id="dAmt" type="number" min="0.01" step="any" value="1" inputmode="decimal" aria-label="${t("amount")}"><button class="btn" type="button" data-d="use">${t("recordUse")}</button><button class="btn mint" type="button" data-d="add">${t("addStock")}</button></div>
+  <div class="dstats"><div><b>${fmt(r.used)} ${esc(i.unit)}</b><span>${t("used30")}</span></div><div><b>${fmt(r.perDay*7)} ${esc(i.unit)}</b><span>${t("avgW")}</span></div>
+  <div><b>${leftTxt(i)}</b><span>${t("estLeft")}</span></div><div><b>${last?dstr(last.t):t("never")}</b><span>${t("lastUsed")}</span></div></div>
+  <div class="gl" style="margin-top:14px">${t("history30")}</div><div class="card">${hs.length?hs.map(hrow).join(""):`<div class="empty" style="padding:6px">${t("noHistory")}</div>`}</div>
+  <div class="row-btns"><button class="btn ghost" type="button" data-d="list">${t("toList")}</button><button class="btn" type="button" data-d="edit">✎ ${t("edit")}</button></div>`}
+$("dBody").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;const i=itemById(dId);if(!i)return;const a=b.dataset.d;
+  if(a==="dec")changeQty(i.id,-1,b);else if(a==="inc")changeQty(i.id,1,b);
+  else if(a==="use"||a==="add"){const v=num($("dAmt").value,0);if(!v){$("dAmt").focus();return}changeQty(i.id,a==="use"?-v:v,b)}
+  else if(a==="list"){const ok=addToList("",needQty(i),i.id);save();renderAll();toast(ok?t("added",{x:nm(i)}):t("inList"))}
+  else if(a==="edit")openItem(i.id)});
+$("dEdit").addEventListener("click",()=>openItem(dId));
+
+/* sheets */
+function show(id){$(id).classList.add("show")}function hide(id){$(id).classList.remove("show")}
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>hide(b.dataset.close)));
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("show")}));
+
+/* icon picker */
+function picker(el,sel,onPick){el.innerHTML=ICON_GROUPS.map(([g,arr])=>`<div class="gl">${esc(t("cat_"+g))}</div><div class="picker">${arr.map(k=>`<button type="button" data-ik="${k}" class="${k===sel?"on":""}" aria-label="${k}">${icon(k)}</button>`).join("")}</div>`).join("");
+  el.onclick=e=>{const b=e.target.closest("[data-ik]");if(!b)return;el.querySelectorAll("[data-ik]").forEach(x=>x.classList.toggle("on",x===b));onPick(b.dataset.ik)}}
+
+/* item form */
+let eId=null,mCat="kitchen",mIcon="pot",mOwner="shared",iconTouched=false;
+function drawForm(){
+  $("fCats").innerHTML=S.cats.map(c=>`<button type="button" data-c="${c.id}" class="${mCat===c.id?"on":""}"><span class="ci" style="background:${c.color}">${icon(c.icon)}</span>${esc(catName(c))}</button>`).join("");
+  $("fOwners").innerHTML=ownerList().map(o=>`<button type="button" data-ow="${o.id}" class="${mOwner===o.id?"on":""}">${av(o.id,"lg")}${esc(oName(o.id))}</button>`).join("")+`<button type="button" class="new" data-ow="+">${t("newOwnerBtn")}</button>`;
+}
+$("fCats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;mCat=b.dataset.c;if(!eId&&!iconTouched){mIcon=catOf(mCat).icon;picker($("fIcons"),mIcon,k=>{mIcon=k;iconTouched=true})}drawForm()});
+$("fOwners").addEventListener("click",e=>{const b=e.target.closest("[data-ow]");if(!b)return;if(b.dataset.ow==="+"){openOwner(null,id=>{mOwner=id;drawForm()});return}mOwner=b.dataset.ow;drawForm()});
+function openItem(id){eId=id||null;const i=id&&itemById(id);iconTouched=false;
+  if(i){mCat=i.cat;mIcon=i.icon;mOwner=i.owner;$("fName").value=nm(i);$("fQty").value=fmt(i.qty);$("fUnit").value=i.unit;$("fMin").value=fmt(i.min);$("fNote").value=i.note||"";$("mTitle").textContent=t("editItem");$("fDelete").style.display="block"}
+  else{mCat=(page==="stock"&&fCat!=="all")?fCat:"kitchen";mIcon=catOf(mCat).icon;mOwner=S.of==="all"?"shared":S.of;$("itemForm").reset();$("fQty").value=1;$("fMin").value=1;$("mTitle").textContent=t("newItem");$("fDelete").style.display="none"}
+  drawForm();picker($("fIcons"),mIcon,k=>{mIcon=k;iconTouched=true});show("itemModal");$("itemModal").querySelector(".shb").scrollTop=0}
+$("fab").addEventListener("click",()=>openItem(null));
+$("itemForm").addEventListener("submit",e=>{e.preventDefault();const name=$("fName").value.trim();if(!name){toast(t("typeName"));$("fName").focus();return}
+  const dup=S.items.find(x=>x.id!==eId&&(nm(x).toLowerCase()===name.toLowerCase()));if(dup){toast(t("exists"));return}
+  const d={icon:mIcon,cat:mCat,owner:mOwner,qty:num($("fQty").value,0),unit:$("fUnit").value.trim()||"pcs",min:num($("fMin").value,0),note:$("fNote").value.trim()};
+  if(eId){const i=itemById(eId);if(name!==nm(i)){i.name=name;delete i.k}Object.assign(i,d);toast(t("saved"))}
+  else{S.items.push(Object.assign({id:uid(),name,created:Date.now()},d));toast(t("added",{x:name}))}
+  save();hide("itemModal");renderAll()});
+$("fDelete").addEventListener("click",()=>{const i=itemById(eId);if(!i)return;if(!confirm(t("confirmDel",{x:nm(i)})))return;
+  S.logs.forEach(l=>{if(l.itemId===i.id)l.snap={name:nm(i),icon:i.icon,cat:i.cat,owner:i.owner,unit:i.unit}});
+  S.items=S.items.filter(x=>x!==i);S.grocery.forEach(g=>{if(g.itemId===i.id){g.name=nm(i);g.itemId=null;g.owner=i.owner}});save();hide("itemModal");hide("detailModal");renderAll()});
+
+/* owner sheet */
+let oId=null,oColor=OCOL[1],oCb=null;
+function openOwner(id,cb){oId=id;oCb=cb||null;const o=id&&S.owners.find(x=>x.id===id);$("oTitle").textContent=t(o?"editOwner":"newOwner");$("oName").value=o?o.name:"";
+  oColor=o?o.color:OCOL[(S.owners.length+1)%OCOL.length];drawColors();show("ownerModal");setTimeout(()=>$("oName").focus(),50)}
+function drawColors(){$("oColors").innerHTML=OCOL.map(c=>`<button type="button" data-col="${c}" class="${c===oColor?"on":""}" style="background:${c}" aria-label="${c}"></button>`).join("")}
+$("oColors").addEventListener("click",e=>{const b=e.target.closest("[data-col]");if(b){oColor=b.dataset.col;drawColors()}});
+function saveOwner(){const n=$("oName").value.trim();if(!n){toast(t("typeName"));return}let id=oId;
+  if(id){const o=S.owners.find(x=>x.id===id);o.name=n;o.color=oColor}else{id=uid();S.owners.push({id,name:n,color:oColor})}
+  save();hide("ownerModal");if(oCb)oCb(id);renderAll();if($("setModal").classList.contains("show"))renderSettings();toast(t("saved"))}
+$("oSave").addEventListener("click",saveOwner);$("oName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();saveOwner()}});
+
+/* category sheet */
+let cIcon="box";
+$("btnAddCat").addEventListener("click",()=>{$("cName").value="";cIcon="box";picker($("cIcons"),cIcon,k=>cIcon=k);show("catModal")});
+$("cSave").addEventListener("click",()=>{const n=$("cName").value.trim();if(!n){toast(t("typeName"));return}
+  S.cats.push({id:uid(),name:n,icon:cIcon,color:CCOL[S.cats.length%CCOL.length]});save();hide("catModal");renderSettings();renderAll();toast(t("added",{x:n}))});
+
+/* settings */
+function renderSettings(){
+  $("mascots").innerHTML=MASC.map(m=>`<button type="button" data-m="${m}" class="${m===S.mascot?"on":""}" aria-label="${m}">${icon(m)}</button>`).join("");
+  $("userName").value=S.user||"";
+  $("ownerList").innerHTML=ownerList().map(o=>`<div class="mrow">${av(o.id,"lg")}<span class="mn">${esc(oName(o.id))}</span>${o.id==="shared"?`<span class="hint">${t("builtIn")}</span>`:`<button class="mini" type="button" data-eo="${o.id}">✎</button><button class="mini r" type="button" data-do="${o.id}">✕</button>`}</div>`).join("");
+  $("catList").innerHTML=S.cats.map(c=>`<div class="mrow"><div class="tile" style="background:${c.color}">${icon(c.icon)}</div><span class="mn">${esc(catName(c))}</span>${c.k?`<span class="hint">${t("builtIn")}</span>`:`<button class="mini r" type="button" data-dc="${c.id}">✕</button>`}</div>`).join("");
+}
+$("btnSettings").addEventListener("click",()=>{renderSettings();show("setModal")});
+$("mascots").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;S.mascot=b.dataset.m;save();renderSettings();renderHeader()});
+$("userName").addEventListener("input",()=>{S.user=$("userName").value.trim();save();renderHeader()});
+$("btnAddOwner").addEventListener("click",()=>openOwner(null));
+$("ownerList").addEventListener("click",e=>{const ed=e.target.closest("[data-eo]");if(ed){openOwner(ed.dataset.eo);return}const d=e.target.closest("[data-do]");if(!d)return;
+  const o=S.owners.find(x=>x.id===d.dataset.do);if(!o||!confirm(t("ownerDel",{x:o.name})))return;
+  S.items.forEach(i=>{if(i.owner===o.id)i.owner="shared"});S.grocery.forEach(g=>{if(g.owner===o.id)g.owner="shared"});S.logs.forEach(l=>{if(l.snap&&l.snap.owner===o.id)l.snap.owner="shared"});
+  S.owners=S.owners.filter(x=>x!==o);if(S.of===o.id)S.of="all";save();renderSettings();renderAll()});
+$("catList").addEventListener("click",e=>{const d=e.target.closest("[data-dc]");if(!d)return;const c=S.cats.find(x=>x.id===d.dataset.dc);if(!c||!confirm(t("catDel",{x:c.name})))return;
+  S.items.forEach(i=>{if(i.cat===c.id)i.cat="other"});S.logs.forEach(l=>{if(l.snap&&l.snap.cat===c.id)l.snap.cat="other"});S.cats=S.cats.filter(x=>x!==c);
+  if(fCat===c.id)fCat="all";if(uCat===c.id)uCat="all";save();renderSettings();renderAll()});
+$("btnExport").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="home-stock-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast(t("backupSaved"))});
+$("btnImport").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{let d=JSON.parse(r.result);if(!d||!Array.isArray(d.items))throw 0;if(d.v!==2)d=migrate(d);d.sync=S.sync;d.syncDb=S.syncDb;d.del=S.del;S=d;normalize();save();applyLang();renderAll();hide("setModal");toast(t("restored"))}catch(err){toast(t("invalid"))}};
+  r.readAsText(f);e.target.value=""});
+$("btnReset").addEventListener("click",()=>{if(!confirm(t("resetConfirm")))return;const l=S.lang,m=S.mascot,u=S.user;const sy=S.sync,sd=S.syncDb,dl=S.del;S=sample(l);S.sync=sy;S.syncDb=sd;S.del=dl;S.mascot=m;S.user=u;save();renderAll();hide("setModal");toast(t("resetDone"))});
+
+/* render */
+function render(){renderHeader();if(page==="home")renderHome();else if(page==="stock")renderStock();else if(page==="usage")renderUsage();else renderGrocery()}
+function renderAll(){render();if($("detailModal").classList.contains("show"))renderDetail()}
+const _rs=renderSettings;renderSettings=function(){_rs();renderSyncStatus()};
+$("btnCreateFam").addEventListener("click",async()=>{const db=cleanDb($("dbUrl").value);if(!db){toast(t("needDb"));return}
+  const code=Array.from({length:6},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");
+  try{const p=await fetch(db+"/households/"+code+".json",{method:"PUT",body:JSON.stringify(shared())});if(!p.ok)throw 0;S.sync={db,code};S.syncDb=db;localStorage.setItem(KEY,JSON.stringify(S));lastSync=Date.now();renderSyncStatus();toast(t("famCreated"))}
+  catch(e){toast(t("sErr"))}});
+$("btnJoin").addEventListener("click",()=>{const db=cleanDb($("dbUrl").value);if(!db){toast(t("needDb"));return}joinFam(db,$("joinCode").value)});
+$("btnSyncNow").addEventListener("click",()=>syncNow(false));
+$("btnLeave").addEventListener("click",()=>{if(!confirm(t("leaveQ")))return;S.sync=null;localStorage.setItem(KEY,JSON.stringify(S));renderSyncStatus()});
+$("btnInvite").addEventListener("click",async()=>{const link=location.origin+location.pathname+"?db="+encodeURIComponent(S.sync.db)+"&fam="+S.sync.code;const txt=t("inviteMsg")+"\n"+link;
+  try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(txt);toast(t("copied"))}catch(e){window.prompt("",link)}});
+takeSnap();applyLang();save();render();
+(function(){const q=new URLSearchParams(location.search),db=cleanDb(q.get("db")||""),fam=q.get("fam");
+  if(db&&fam){history.replaceState(null,"",location.pathname);if(!S.sync||S.sync.code!==fam.toUpperCase())joinFam(db,fam);}
+  else if(S.sync)syncNow(true)})();
+})();
+
+</script>
+</body>
+</html>
